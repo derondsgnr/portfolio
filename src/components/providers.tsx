@@ -37,6 +37,9 @@ export function Providers({ children, nav = [], global: globalConfig, sounds, te
   const isAdmin = pathname?.startsWith("/admin") ?? false;
   const isPreview = pathname?.startsWith("/preview") ?? false;
   const isHomepage = pathname === "/";
+  // The new home and its project pages bring their own bar, a white page and their own movement. They must also stay out of the
+  // overflow-x wrapper below, which would stop the bar from sticking.
+  const isNewHome = pathname === "/preview/home" || (pathname?.startsWith("/preview/work/") ?? false);
 
   // Show sidebar on all pages except: homepage (variation has its own),
   // admin panel, and /preview/* routes (each variation handles its own nav)
@@ -51,6 +54,8 @@ export function Providers({ children, nav = [], global: globalConfig, sounds, te
     cinematicEnabled: false,
   } as GlobalConfig;
 
+  if (isNewHome) return <>{children}</>;
+
   return (
     <SiteConfigProvider nav={effectiveNav} global={effectiveGlobal} logo={logo} hiddenPaths={hiddenPaths}>
     <TestimonialsProvider testimonials={testimonials}>
@@ -60,7 +65,8 @@ export function Providers({ children, nav = [], global: globalConfig, sounds, te
         {!isAdmin && !isPreview && <Navbar />}
         <AnimatePresence mode="wait">
           <motion.div
-            key={pathname ?? "root"}
+            // One key for the whole admin. A new one per page rebuilt it after every move, losing reverts and fast typing.
+            key={isAdmin ? "admin" : (pathname ?? "root")}
             initial={isAdmin ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={isAdmin ? { opacity: 1 } : { opacity: 0 }}

@@ -1,0 +1,254 @@
+/*
+ * All type for the new home. Nothing in new-home.css sets a size, line height, spacing or weight.
+ *
+ *   1  the headline
+ *   2  the page's one long sentence, and the closing line
+ *   3  section heads, large quotes, the number in the demo
+ *   4  strengths and the small line under the headline
+ *   5  reading text
+ *   6  labels, buttons, small facts
+ *
+ * As type grows, its lines close up and its letters move together. Large type is a touch lighter, because
+ * strokes look heavier at size.
+ */
+.site {
+  --t1: clamp(54px, 6.9vw, 88px);
+  --t2: clamp(48px, 5.1vw, 64px);
+  --t3: 32px;
+  --t4: 22px;
+  --t5: 17px;
+  --t6: 15px;
+  --ink: #161514;
+  --grey: #6b6863;
+  --rule: #c9c6c0;
+
+  font-size: var(--t5);
+  line-height: 1.5;
+  letter-spacing: -0.003em;
+  font-kerning: normal;
+  font-synthesis: none;
+}
+
+.site h1 {
+  font-size: var(--t1);
+  line-height: 0.98;
+  letter-spacing: -0.046em;
+  font-weight: 480;
+}
+
+.site h2.big,
+.site .hello h2 {
+  font-size: var(--t2);
+  line-height: 1;
+  letter-spacing: -0.042em;
+  font-weight: 480;
+  text-wrap: balance;
+}
+
+.site .wall .q1 p {
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.042em;
+  font-weight: 480;
+  text-wrap: balance;
+}
+
+.site h2,
+.site .wall .q2 p,
+.site .ask,
+.site .hung.few p,
+.site .demo .sum {
+  font-size: var(--t3);
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.site :is(.sys, .two2, .lead2) h3,
+.site .hung p {
+  font-size: var(--t4);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.site .hello nav {
+  font-size: var(--t4);
+  line-height: 1.4;
+  letter-spacing: -0.014em;
+}
+
+.site .sup {
+  font-size: var(--t4);
+  line-height: 1.45;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+
+.site h3 {
+  font-size: var(--t5);
+  line-height: 1.4;
+  letter-spacing: -0.008em;
+  font-weight: 500;
+}
+
+.site p {
+  text-wrap: pretty;
+}
+
+.site .id {
+  line-height: 1.35;
+}
+
+.site .ind dl,
+.site .write :is(input, textarea) {
+  font-size: var(--t5);
+  line-height: 1.5;
+}
+
+.site .from,
+.site .sure,
+.site .p em,
+.site .write label,
+.site .wall .err,
+.site .off,
+.site .shot::after,
+.site .wall footer {
+  font-size: var(--t6);
+  line-height: 1.4;
+  letter-spacing: 0.002em;
+}
+
+.site .wall footer b {
+  font-size: var(--t5);
+  letter-spacing: -0.008em;
+}
+
+.site .tabs b,
+.site .go b,
+.site .put,
+.site .demo .acts button {
+  font-size: var(--t6);
+  line-height: 1.35;
+  letter-spacing: -0.002em;
+  font-weight: 500;
+}
+
+.site :is(.id b, .card strong, .guess b, .now-showing b, .hung footer, .wall footer b) {
+  font-weight: 500;
+}
+
+.site h3 .g {
+  font-weight: 400;
+  margin-left: 0.3em;
+}
+
+/* Times and amounts sit still when they change. */
+.site .time,
+.site .demo .sum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* One underline everywhere: below the letters, never through them. */
+.site :is(.open, .go1, .hello nav a, .off) {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.26em;
+  text-decoration-skip-ink: auto;
+  transition: text-decoration-color 160ms ease;
+}
+
+/* Large letters carry white space on their left. This pulls them back onto the page edge. */
+.site .intro h1 {
+  margin-left: -0.058em;
+}
+.site h2.big,
+.site .hello h2 {
+  margin-left: -0.05em;
+}
+
+/* Project pages. The statement is reading at the size of a heading, so it stays light. */
+.site .cs-statement,
+.site .cs-quote p {
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.14;
+  letter-spacing: -0.034em;
+  font-weight: 480;
+}
+.site .cs-to strong {
+  display: block;
+  font-size: var(--t2);
+  line-height: 1;
+  letter-spacing: -0.042em;
+  font-weight: 480;
+  text-wrap: balance;
+}
+.site .cs-row p,
+.site .cs-end p {
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.site .cs-row h3 {
+  line-height: 28px;
+}
+.site .cs-facts,
+.site .cs-to > span {
+  font-size: var(--t5);
+  line-height: 1.45;
+}
+.site .cs-fig figcaption,
+.site .cs-quote footer {
+  font-size: var(--t6);
+  line-height: 1.4;
+}
+
+@media (max-width: 1239px) {
+  .site .wall .q1 p {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  .site {
+    --t1: min(11.7vw, 54px);
+    --t2: clamp(34px, 9.4vw, 40px);
+    --t3: 27px;
+    --t4: 20px;
+  }
+  .site .wall .q1 p {
+    font-size: 36px;
+  }
+  .site .bar {
+    font-size: var(--t6);
+  }
+  .site .cs-statement,
+  .site .cs-quote p {
+    font-size: 27px;
+    line-height: 1.18;
+    letter-spacing: -0.028em;
+  }
+  .site .cs-row p,
+  .site .cs-end p {
+    font-size: 18px;
+  }
+  .site .fours h3 .g {
+    margin-left: 0;
+  }
+  .site .sup {
+    font-size: 19px;
+  }
+}
+
+@media (hover: hover) {
+  .site :is(.open, .go1, .hello nav a, .off):hover {
+    text-decoration-color: currentColor;
+  }
+  .site .ask:hover {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.14em;
+  }
+}

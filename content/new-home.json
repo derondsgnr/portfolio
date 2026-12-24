@@ -1,0 +1,485 @@
+{
+  "seo": {
+    "title": "Deron, AI product designer",
+    "description": ""
+  },
+  "intro": {
+    "name": "Deron",
+    "role": "AI product designer",
+    "place": "Head of Product at Aiwork",
+    "picture": {
+      "src": "/home/deron.webp",
+      "width": 240,
+      "height": 240,
+      "alt": "Deron"
+    },
+    "title": [
+      "I design products,",
+      "and I contain multitudes."
+    ],
+    "lines": [
+      "I color often,",
+      "I love pets,",
+      "and I work all round."
+    ]
+  },
+  "work": {
+    "title": "I want to build great things,",
+    "first": {
+      "id": "aiwork",
+      "name": "Aiwork",
+      "kind": "Head of Product",
+      "line": "I lead product for four AI workers. They do the work, and a person makes the call.",
+      "href": "https://www.aiwork.app",
+      "more": "Visit Aiwork",
+      "slides": [
+        {
+          "label": "Aiwork",
+          "src": "/home/aiwork-aiwork.webp",
+          "width": 1920,
+          "height": 1200,
+          "alt": "The Aiwork website",
+          "line": "Orion, Luca, Freddie and Saras, in one workspace."
+        },
+        {
+          "label": "Orion",
+          "src": "/home/aiwork-orion.webp",
+          "width": 1920,
+          "height": 1200,
+          "alt": "Orion, where you ask about a stock",
+          "line": "The equity analyst. Ask about a stock and get the research."
+        },
+        {
+          "label": "Luca",
+          "src": "/home/aiwork-luca.webp",
+          "width": 1920,
+          "height": 1200,
+          "alt": "Luca, AI accounting software you can talk to",
+          "line": "The accountant. Luca drafts the entries, and you confirm every one."
+        },
+        {
+          "label": "Freddie",
+          "src": "/home/aiwork-freddie.webp",
+          "width": 1920,
+          "height": 1200,
+          "alt": "Freddie, from the first job post to the first payslip",
+          "line": "The HR manager. It covers the first job post to the first payslip."
+        },
+        {
+          "label": "Saras",
+          "src": "/home/aiwork-saras.webp",
+          "width": 1920,
+          "height": 1200,
+          "alt": "Saras, which writes equity research reports",
+          "line": "The report maker. Saras writes the research report, with its sources."
+        }
+      ]
+    },
+    "pair": [
+      {
+        "id": "careeredge",
+        "name": "CareerEdge",
+        "kind": "Product design, AI and build",
+        "line": "A career platform for eight kinds of people, with more than 33 features. I kept every one, and made its AI guide the way through them.",
+        "href": "/work/careeredge",
+        "more": "Read about CareerEdge",
+        "ground": "#012438",
+        "slides": [
+          {
+            "label": "Cover",
+            "src": "/home/careeredge-cover.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "CareerEdge, smart tools and guidance for every step forward",
+            "whole": true
+          },
+          {
+            "label": "Home",
+            "src": "/home/careeredge-home.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "CareerEdge, Home"
+          },
+          {
+            "label": "Roadmap",
+            "src": "/home/careeredge-roadmap.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "CareerEdge, Roadmap"
+          },
+          {
+            "label": "A parent’s home",
+            "src": "/home/careeredge-parent.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "CareerEdge, A parent’s home"
+          },
+          {
+            "label": "Mentor sessions",
+            "src": "/home/careeredge-mentors.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "CareerEdge, Mentor sessions"
+          }
+        ]
+      },
+      {
+        "id": "dara",
+        "name": "Dara",
+        "kind": "My own AI product",
+        "line": "AI reads your bank alerts, you confirm what they are, and it works out what you owe in tax, and when. Ten people are testing it.",
+        "href": "/work/dara",
+        "more": "Read about Dara",
+        "slides": [
+          {
+            "label": "Cover",
+            "src": "/home/dara-cover.webp",
+            "width": 1200,
+            "height": 630,
+            "alt": "Dara, know your numbers, own your money"
+          },
+          {
+            "label": "The site",
+            "src": "/home/dara-site.webp",
+            "width": 1920,
+            "height": 1110,
+            "alt": "Dara, The site"
+          },
+          {
+            "label": "What Dara does",
+            "src": "/home/dara-does.webp",
+            "width": 1920,
+            "height": 1110,
+            "alt": "Dara, What Dara does"
+          }
+        ]
+      }
+    ],
+    "wide": {
+      "id": "jet",
+      "name": "JET",
+      "kind": "Strategy, design and build",
+      "line": "Ride hailing for Nigeria, with six kinds of users in one system. I worked out the product first, then built the prototypes in code with AI.",
+      "href": "/work/jet-ride-hailing-from-messy-brief-to-5-user-ecosystem",
+      "more": "Read about JET",
+      "slides": [
+        {
+          "label": "Cover",
+          "src": "/home/jet-cover.webp",
+          "width": 1520,
+          "height": 841,
+          "alt": "JET cover"
+        }
+      ]
+    },
+    "small": [
+      {
+        "id": "bantu",
+        "name": "Bantu",
+        "kind": "Events",
+        "href": "/work/bantu",
+        "cover": {
+          "src": "/home/bantu-cover.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": "Bantu cover"
+        }
+      },
+      {
+        "id": "bridgepay",
+        "name": "Bridgepay",
+        "kind": "Finance",
+        "href": "/work/bridgepay",
+        "cover": {
+          "src": "/home/bridgepay-cover.webp",
+          "width": 1600,
+          "height": 1138,
+          "alt": "Bridgepay cover"
+        }
+      },
+      {
+        "id": "urban",
+        "name": "Urban",
+        "kind": "Transport",
+        "href": "/work/urban",
+        "cover": {
+          "src": "/home/urban-cover.webp",
+          "width": 1600,
+          "height": 1138,
+          "alt": "Urban cover"
+        }
+      },
+      {
+        "id": "powercs",
+        "name": "PowerCS",
+        "kind": "Customer support",
+        "href": "/work/customer-support-platform",
+        "cover": {
+          "src": "/home/powercs-cover.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "PowerCS cover"
+        }
+      }
+    ]
+  },
+  "visuals": {
+    "title": "Visual work",
+    "items": [
+      {
+        "id": "lingua",
+        "name": "Lingua AI",
+        "src": "/home/visual-lingua.webp",
+        "width": 1400,
+        "height": 920,
+        "alt": "Lingua AI, brand"
+      },
+      {
+        "id": "house",
+        "name": "House listing card",
+        "src": "/home/visual-house.webp",
+        "width": 1400,
+        "height": 1086,
+        "alt": "House listing card"
+      },
+      {
+        "id": "hand",
+        "name": "House reviews",
+        "src": "/home/visual-hand.webp",
+        "width": 1200,
+        "height": 1594,
+        "alt": "House reviews, phone"
+      },
+      {
+        "id": "parent",
+        "name": "CareerEdge",
+        "src": "/home/visual-careeredge-parent.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "CareerEdge, a parent’s view"
+      },
+      {
+        "id": "filter",
+        "name": "Filter card",
+        "src": "/home/visual-filter.webp",
+        "width": 1400,
+        "height": 1263,
+        "alt": "Filter card"
+      },
+      {
+        "id": "search2",
+        "name": "House reviews",
+        "src": "/home/visual-search2.webp",
+        "width": 1400,
+        "height": 1133,
+        "alt": "House reviews, web and phone"
+      },
+      {
+        "id": "opay",
+        "name": "OPay",
+        "src": "/home/visual-opay.webp",
+        "width": 1200,
+        "height": 1594,
+        "alt": "OPay, reimagined"
+      },
+      {
+        "id": "game",
+        "name": "Lingua AI",
+        "src": "/home/visual-game.webp",
+        "width": 1400,
+        "height": 920,
+        "alt": "Lingua AI, parts"
+      },
+      {
+        "id": "car",
+        "name": "Urban",
+        "src": "/home/visual-car.webp",
+        "width": 1400,
+        "height": 1050,
+        "alt": "Urban, car details"
+      },
+      {
+        "id": "search",
+        "name": "House reviews",
+        "src": "/home/visual-search.webp",
+        "width": 1400,
+        "height": 1133,
+        "alt": "House reviews, web"
+      },
+      {
+        "id": "relore",
+        "name": "Relore",
+        "src": "/home/relore.webp",
+        "width": 1760,
+        "height": 1100,
+        "alt": "Relore, home"
+      }
+    ]
+  },
+  "industries": {
+    "title": "Industries I have worked in",
+    "items": [
+      {
+        "name": "Finance",
+        "work": [
+          {
+            "name": "Aiwork",
+            "href": "#work",
+            "peek": "/home/aiwork-aiwork.webp"
+          },
+          {
+            "name": "Dara",
+            "href": "/work/dara",
+            "peek": "/home/dara-cover.webp"
+          },
+          {
+            "name": "Bridgepay",
+            "href": "/work/bridgepay",
+            "peek": "/home/bridgepay-cover.webp"
+          }
+        ]
+      },
+      {
+        "name": "Transport",
+        "work": [
+          {
+            "name": "JET",
+            "href": "/work/jet-ride-hailing-from-messy-brief-to-5-user-ecosystem",
+            "peek": "/home/jet-cover.webp"
+          },
+          {
+            "name": "Urban",
+            "href": "/work/urban",
+            "peek": "/home/urban-cover.webp"
+          }
+        ]
+      },
+      {
+        "name": "Careers and hiring",
+        "work": [
+          {
+            "name": "CareerEdge",
+            "href": "/work/careeredge",
+            "peek": "/home/careeredge-cover.webp"
+          },
+          {
+            "name": "Mimiq",
+            "href": "#mimiq",
+            "peek": "/home/mimiq.webp"
+          }
+        ]
+      },
+      {
+        "name": "Events",
+        "work": [
+          {
+            "name": "Bantu",
+            "href": "/work/bantu",
+            "peek": "/home/bantu-cover.webp"
+          }
+        ]
+      },
+      {
+        "name": "Customer support",
+        "work": [
+          {
+            "name": "PowerCS",
+            "href": "/work/customer-support-platform",
+            "peek": "/home/powercs-cover.webp"
+          }
+        ]
+      },
+      {
+        "name": "Knowledge tools",
+        "work": [
+          {
+            "name": "Relore",
+            "href": "#v-relore",
+            "peek": "/home/relore.webp"
+          }
+        ]
+      }
+    ]
+  },
+  "strengths": {
+    "title": "great ecosystems,",
+    "line": "I do product work across the board. These are my strengths.",
+    "check": {
+      "title": "I design AI that people can check",
+      "text": "AI gets things wrong, so I design for that. It says how sure it is, a person decides, and it learns. My own product, Dara, works on the same idea.",
+      "link": {
+        "name": "Read about Dara",
+        "href": "/work/dara"
+      }
+    },
+    "build": {
+      "title": "I build what I design",
+      "text": "I built the whole CareerEdge front end in code with AI, as its only designer. Now I am building our design system the same way. Change one thing here and everything follows."
+    },
+    "plan": {
+      "title": "I turn a big vision into a clear plan",
+      "text": "JET came to me as an idea with no business model. I studied Uber, Bolt, inDrive and Grab to find where people are let down. On JET, a driver sees the destination and the fare before accepting a trip.",
+      "link": {
+        "name": "Read about JET",
+        "href": "/work/jet-ride-hailing-from-messy-brief-to-5-user-ecosystem"
+      }
+    },
+    "reach": {
+      "title": "I bring products to people",
+      "text": "I co-lead marketing at the company. I also design and build the websites that introduce a product, like this one for Mimiq.",
+      "picture": {
+        "src": "/home/mimiq.webp",
+        "width": 1760,
+        "height": 1100,
+        "alt": "The Mimiq website"
+      }
+    }
+  },
+  "people": {
+    "title": "great people.",
+    "lead": {
+      "title": "I lead teams to a high standard",
+      "text": "I think of the standards of the products I use and love, and I ask myself if this will be acceptable by them."
+    },
+    "read": "I love spending time studying the people leading Linear, Netflix, Apple, Airbnb, Duolingo, Perplexity, Second, Base and X."
+  },
+  "wall": {
+    "ask": "Worked with me? Hang your words here.",
+    "words": [
+      {
+        "quote": "He goes the extra mile to make sure the results surpass your expectations.",
+        "name": "Alabi Hafeez",
+        "from": "CEO, Bridgepay"
+      },
+      {
+        "quote": "Working with him made the entire process enjoyable.",
+        "name": "Latifah Yusuf",
+        "from": "TechCabal"
+      }
+    ]
+  },
+  "lake": {
+    "title": "I use this coloring app called Lake, and I color often."
+  },
+  "contact": {
+    "title": "I want to be part of the people shaping the way people experience life.",
+    "links": [
+      {
+        "name": "Email",
+        "href": "mailto:deronation1@gmail.com"
+      },
+      {
+        "name": "LinkedIn",
+        "href": "https://linkedin.com/in/derondsgnr"
+      },
+      {
+        "name": "X",
+        "href": "https://twitter.com/derondsgnr"
+      },
+      {
+        "name": "Dribbble",
+        "href": "https://dribbble.com/derondsgnr"
+      }
+    ]
+  }
+}

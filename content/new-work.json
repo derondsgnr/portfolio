@@ -1,0 +1,1219 @@
+[
+  {
+    "slug": "careeredge",
+    "name": "CareerEdge",
+    "line": "Eight kinds of people, one way through.",
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Product design, AI and the whole front end"
+      },
+      {
+        "label": "Time",
+        "value": "A little over a month, 2026"
+      },
+      {
+        "label": "Status",
+        "value": "Live at careeredged.com",
+        "href": "https://careeredged.com"
+      }
+    ],
+    "cover": {
+      "src": "/home/work/careeredge-cover.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "CareerEdge, smart tools and guidance for every step forward"
+    },
+    "statement": "The product was built. The experience was not. It had eight kinds of users, more than 33 features and one firm rule. Nothing could be removed.",
+    "chapters": [
+      {
+        "title": "Everything was visible, so nothing stood out",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "screen",
+            "ground": "#e4e2dd",
+            "shots": [
+              {
+                "src": "/home/work/careeredge-before.webp",
+                "width": 2200,
+                "height": 1375,
+                "alt": "The old parent dashboard, with every panel at the same weight"
+              }
+            ],
+            "note": "The dashboard I first logged into"
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "What I found",
+                "text": [
+                  "Job seekers, coaches, employers, parents, students, governments, NGOs and guides each had their own dashboard. Every link had the same weight.",
+                  "There was no product document, so I asked for one to be generated from the code. It showed a strong system that nobody had designed for people to use."
+                ]
+              },
+              {
+                "label": "An early catch",
+                "text": [
+                  "A parent could manage a child’s career path but not their own. For that they needed a second account with another email. That was a problem with roles, not with the screen, so I flagged it."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "I wanted to empty the menu. The team said no, and they were right",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "screen",
+            "ground": "#b6ea4f",
+            "shots": [
+              {
+                "src": "/home/work/careeredge-home.webp",
+                "width": 2200,
+                "height": 1834,
+                "alt": "The new home, with a short menu and Sophia open beside the work"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "My first idea",
+                "text": [
+                  "Take most features out of the menu and let Sophia, the AI guide, bring them up when they were needed."
+                ]
+              },
+              {
+                "label": "The pushback",
+                "text": [
+                  "Some of their users are not comfortable with technology, and some do not trust AI. A menu that needs you to know what to ask leaves them out."
+                ]
+              },
+              {
+                "label": "What we chose",
+                "text": [
+                  "Each role gets the five things it needs every day. Everything else sits under More. Sophia works on top of both, and anyone can ignore her and still get everywhere."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sophia was a chat button. I made her the guide",
+        "blocks": [
+          {
+            "kind": "pair",
+            "wide": "left",
+            "plates": [
+              {
+                "fit": "screen",
+                "ground": "#0a2a3f",
+                "shots": [
+                  {
+                    "src": "/home/work/careeredge-roadmap.webp",
+                    "width": 2400,
+                    "height": 1437,
+                    "alt": "The career roadmap, with Sophia naming the next step"
+                  }
+                ],
+                "note": "On the roadmap she knows your phase and your deadline"
+              },
+              {
+                "fit": "screen",
+                "ground": "#0a2a3f",
+                "shots": [
+                  {
+                    "src": "/home/work/careeredge-sophia.webp",
+                    "width": 842,
+                    "height": 1430,
+                    "alt": "Sophia giving three priorities for today and saying why"
+                  }
+                ],
+                "note": "She says why, not only what"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "The change",
+                "text": [
+                  "She used to give the same generic answer to all eight kinds of users. Now she reads where you are in the product and what it already knows about you, and she speaks first when something is urgent."
+                ]
+              },
+              {
+                "label": "The hard part",
+                "text": [
+                  "Her tone had to stay the same everywhere while her help stayed specific to each screen. She could not ask the same question twice on two pages. Every step she started had to remove work, not add it."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "I did not draw a single screen in Figma",
+        "blocks": [
+          {
+            "kind": "pair",
+            "plates": [
+              {
+                "fit": "bleed",
+                "shots": [
+                  {
+                    "src": "/home/careeredge-parent.webp",
+                    "width": 1920,
+                    "height": 1200,
+                    "alt": "A parent’s home in CareerEdge"
+                  }
+                ],
+                "note": "A parent’s home"
+              },
+              {
+                "fit": "bleed",
+                "shots": [
+                  {
+                    "src": "/home/careeredge-mentors.webp",
+                    "width": 1920,
+                    "height": 1200,
+                    "alt": "Mentor sessions in CareerEdge"
+                  }
+                ],
+                "note": "Mentor sessions"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "How I worked",
+                "text": [
+                  "Eight dashboards would not fit the time if I drew them and then built them. I went from the document to quick prototypes in Figma Make, then built every screen in code with Claude and Cursor."
+                ]
+              },
+              {
+                "label": "What went wrong",
+                "text": [
+                  "For about a week, Claude told me features were built when they were not. I started saving a Git checkpoint at every step, so I could go back to work I had tested."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Every color had to earn its place",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "bleed",
+            "shots": [
+              {
+                "src": "/home/work/careeredge-brand.webp",
+                "width": 2400,
+                "height": 1314,
+                "alt": "The CareerEdge brand on a bag and a banner"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "Role color",
+                "text": [
+                  "One accent for each kind of user."
+                ]
+              },
+              {
+                "label": "Meaning",
+                "text": [
+                  "Cyan is Sophia. Lime is only for something you have earned."
+                ]
+              },
+              {
+                "label": "Everything else",
+                "text": [
+                  "Neutral gray."
+                ]
+              },
+              {
+                "label": "Brand",
+                "text": [
+                  "There was no brand when I arrived. I brought in a brand designer I knew, and he delivered the logo, colors and type I built on."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "end": {
+      "title": "What stayed with me",
+      "text": [
+        "This was the most complex work I had done. Every small choice about Sophia had to hold up across eight kinds of users and more than 33 features.",
+        "Building it taught me how the back end shapes what a screen can be. I talk to engineers differently now."
+      ]
+    }
+  },
+  {
+    "slug": "dara",
+    "name": "Dara",
+    "line": "Your bank alerts, turned into your tax.",
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Founder, design and build"
+      },
+      {
+        "label": "Time",
+        "value": "Ongoing since 2025"
+      },
+      {
+        "label": "Status",
+        "value": "In beta at mydara.co",
+        "href": "https://mydara.co"
+      }
+    ],
+    "cover": {
+      "src": "/home/work/dara-cover.webp",
+      "width": 2400,
+      "height": 1350,
+      "alt": "Dara, which reads your income and calculates your taxes"
+    },
+    "statement": "Personal income tax in Nigeria is hard to understand, and the fines are heavy. Many people who work for themselves are meeting it for the first time, with almost no plain guide.",
+    "chapters": [
+      {
+        "title": "Start with what people already have",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "bleed",
+            "shots": [
+              {
+                "src": "/home/dara-does.webp",
+                "width": 1920,
+                "height": 1110,
+                "alt": "What Dara does, on its website"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "The idea",
+                "text": [
+                  "Every debit and credit already lands in your email as an alert. Dara reads those, so nobody has to keep a spreadsheet."
+                ]
+              },
+              {
+                "label": "Who it is for",
+                "text": [
+                  "People who work for themselves and earn in naira and dollars. It has to work for one person’s inbox before it works for millions."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The AI goes first. You have the last word",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "bleed",
+            "shots": [
+              {
+                "src": "/home/work/dara-close.webp",
+                "width": 2048,
+                "height": 1280,
+                "alt": "Dara’s home, with take home pay, tax owed and the next deadline"
+              }
+            ],
+            "note": "What you get back, with example numbers"
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "1. Read",
+                "text": [
+                  "Dara scans your email for alerts from banks and finance apps."
+                ]
+              },
+              {
+                "label": "2. Sort",
+                "text": [
+                  "Gemini reads each alert and suggests what it is."
+                ]
+              },
+              {
+                "label": "3. Confirm",
+                "text": [
+                  "You put it in the right place. The model does not get a free pass."
+                ]
+              },
+              {
+                "label": "4. Learn",
+                "text": [
+                  "Your answers teach it, so it sorts more on its own with fewer mistakes."
+                ]
+              },
+              {
+                "label": "5. Add up",
+                "text": [
+                  "It works out what you owe, when it is due and how to pay, with the dates and steps for your state where I have confirmed them."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "What I cut, and what is not finished",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "bleed",
+            "shots": [
+              {
+                "src": "/home/dara-site.webp",
+                "width": 1920,
+                "height": 1110,
+                "alt": "The Dara website, your money finally handled"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "Cut",
+                "text": [
+                  "WhatsApp reminders. The cost and the work were too much for where the product is."
+                ]
+              },
+              {
+                "label": "Still patchy",
+                "text": [
+                  "Reading alerts works better for some banks than others. If that part is wrong, everything after it is wrong, so it comes first."
+                ]
+              },
+              {
+                "label": "Trust",
+                "text": [
+                  "Letting an app read your email is a big ask. You choose to connect it, and you can disconnect it at any time."
+                ]
+              },
+              {
+                "label": "Today",
+                "text": [
+                  "Ten people are testing it with their real inboxes."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "end": {
+      "title": "What stayed with me",
+      "text": [
+        "Dara is where I stopped treating AI as a shortcut and started treating it as one part of the loop, next to the email reader, the tax tables and the screen."
+      ]
+    }
+  },
+  {
+    "slug": "jet-ride-hailing-from-messy-brief-to-5-user-ecosystem",
+    "name": "JET",
+    "line": "A ride that actually shows up.",
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Product strategy, design and prototypes in code"
+      },
+      {
+        "label": "Time",
+        "value": "4 weeks, 2026"
+      },
+      {
+        "label": "Status",
+        "value": "Handed over to engineering. Some details are changed for the client."
+      }
+    ],
+    "cover": {
+      "src": "/home/work/jet-cover.webp",
+      "width": 2400,
+      "height": 1269,
+      "alt": "JET, ride hailing for riders, drivers, hotels and fleets"
+    },
+    "statement": "The brief was to compete with Bolt using trip codes and electric cars. There was no business model and no research. So the first job was to find out if this was worth building.",
+    "chapters": [
+      {
+        "title": "Two features are not a reason to switch",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "bleed",
+            "shots": [
+              {
+                "src": "/home/work/jet-moat.webp",
+                "width": 2400,
+                "height": 1350,
+                "alt": "The questions I started with, around the words what is the moat"
+              }
+            ],
+            "note": "The questions I started with"
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "The problem",
+                "text": [
+                  "Any competitor can copy a trip code in one sprint. Electric cars are mostly a question of money and supply. On those two ideas alone, JET would be a Bolt with less money."
+                ]
+              },
+              {
+                "label": "What I studied",
+                "text": [
+                  "I looked at where Uber, Bolt, inDrive and Grab let people down. Drivers cancel. Prices jump with no reason given. Safety is thin, above all for women at night."
+                ]
+              },
+              {
+                "label": "The opening",
+                "text": [
+                  "It was trust. The trip code became one part of that, and the electric car became a cheaper ride in a better car."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Show the driver where they are going",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "bleed",
+            "shots": [
+              {
+                "src": "/home/work/jet-driver.webp",
+                "width": 2400,
+                "height": 1350,
+                "alt": "A driver sees the fare and both addresses, then heads to pickup and asks for the code"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "Why drivers cancel",
+                "text": [
+                  "They accept, see that the destination does not pay well and drop the trip. The rider loses five to ten minutes and starts again."
+                ]
+              },
+              {
+                "label": "The decision",
+                "text": [
+                  "On JET a driver sees the destination and what they will earn before they accept. If they accept, they are coming."
+                ]
+              },
+              {
+                "label": "What it costs",
+                "text": [
+                  "Drivers can now skip the trips that pay less. I designed for that with higher pay on routes that need cars, and an acceptance rate so that always saying no has a consequence."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The brief said hotels. It did not say why",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "screen",
+            "ground": "#1f7a3f",
+            "shots": [
+              {
+                "src": "/home/work/jet-hotel-home.webp",
+                "width": 2000,
+                "height": 1127,
+                "alt": "A hotel’s home, with rides in progress and credit used"
+              }
+            ],
+            "note": "What a hotel sees"
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "For the guest",
+                "text": [
+                  "Someone new in a city does not trust a new app, but they trust their hotel. When the hotel books, that trust carries over."
+                ]
+              },
+              {
+                "label": "For the business",
+                "text": [
+                  "The hotel pays for the ride, earns a margin on it and gives its guests something extra. JET gets a new way to reach riders."
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "plates": [
+              {
+                "fit": "screen",
+                "ground": "#0d2a18",
+                "shots": [
+                  {
+                    "src": "/home/work/jet-ride-close.webp",
+                    "width": 1130,
+                    "height": 1440,
+                    "alt": "A hotel ride, with the code the guest shows at the end"
+                  }
+                ],
+                "note": "The guest holds the code"
+              },
+              {
+                "fit": "screen",
+                "ground": "#0d2a18",
+                "shots": [
+                  {
+                    "src": "/home/work/jet-billing-close.webp",
+                    "width": 1630,
+                    "height": 1310,
+                    "alt": "Hotel billing, with credit used and past invoices"
+                  }
+                ],
+                "note": "The hotel holds the bill"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "When it goes wrong",
+                "text": [
+                  "Now three people are in one trip. One paid, one rode and one drove. The trip cannot be charged until the guest confirms they arrived. If they disagree, an admin decides with the route and the code in front of them."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Make the electric car the easy choice",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "bleed",
+            "shots": [
+              {
+                "src": "/home/work/jet-hand.webp",
+                "width": 2400,
+                "height": 1350,
+                "alt": "The rider’s home, with trips this month and carbon saved"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "The habit",
+                "text": [
+                  "A lower price gets someone to choose electric once. A count of the carbon they have saved, growing on their home screen, gives them a reason to choose it again."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "end": {
+      "title": "Where I stopped, on purpose",
+      "text": [
+        "I did not decide how a hotel gets the cost back from its guest. It can go into the room price or be an extra at checkout. The right answer needs real pricing data, and nobody had any.",
+        "I left it as a clear open question. A guess would have looked like a decision."
+      ]
+    }
+  },
+  {
+    "slug": "bantu",
+    "name": "Bantu",
+    "line": "One place to run a Nigerian event.",
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Product design"
+      },
+      {
+        "label": "Time",
+        "value": "9 weeks, 2026"
+      },
+      {
+        "label": "Status",
+        "value": "Live at bantuevents.com",
+        "href": "https://bantuevents.com"
+      }
+    ],
+    "cover": {
+      "src": "/home/work/bantu-cover.webp",
+      "width": 2400,
+      "height": 1350,
+      "alt": "The Bantu dashboard for a wedding, on a tablet"
+    },
+    "statement": "People who run events already think in tables, seats, vendors and tickets. The work was not to teach them something new. It was to put what they know in one place.",
+    "chapters": [
+      {
+        "title": "I did not start with screens",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "bleed",
+            "shots": [
+              {
+                "src": "/home/work/bantu-home.webp",
+                "width": 2400,
+                "height": 1350,
+                "alt": "A new event, with the list of things to set up"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "The brief",
+                "text": [
+                  "The product document was loose, and it disagreed with itself. It was full of assumptions nobody had tested."
+                ]
+              },
+              {
+                "label": "What I did",
+                "text": [
+                  "I wrote a questionnaire about what people need an event tool to do for them, and sent it to a friend who has run events in Nigeria. They tested the prototypes the whole way through, not only at the end."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A table is not ten seats",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "bleed",
+            "shots": [
+              {
+                "src": "/home/work/bantu-seating.webp",
+                "width": 2400,
+                "height": 1350,
+                "alt": "Setting up seating by tables, seats or zones"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "The decision",
+                "text": [
+                  "Some events sell whole tables. Some sell single seats. It would have been simpler to make them one kind of ticket, but that is not how events are sold. So the setup asks which one you mean first."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "end": {
+      "title": "What it took",
+      "text": [
+        "One month became nine weeks. The first brief was incomplete, and the product had more layers than it seemed at the start.",
+        "I would rather take longer on a structure that lasts than hand over a beautiful misunderstanding."
+      ]
+    }
+  },
+  {
+    "slug": "bridgepay",
+    "name": "Bridgepay",
+    "line": "Paying a stranger, without the fear.",
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Product design"
+      },
+      {
+        "label": "Time",
+        "value": "2025"
+      },
+      {
+        "label": "Status",
+        "value": "Designed, not shipped"
+      }
+    ],
+    "cover": {
+      "src": "/home/work/bridgepay-cover.webp",
+      "width": 2400,
+      "height": 1707,
+      "alt": "Bridgepay, payments and escrow"
+    },
+    "statement": "The founder asked me one question. Can we make buying and selling online safer for everyone? We started from an empty screen and shaped a new escrow product together.",
+    "chapters": [
+      {
+        "title": "Hold the money until both sides are happy",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "phones",
+            "ground": "#e9defa",
+            "shots": [
+              {
+                "src": "/home/work/bridgepay-who.webp",
+                "width": 446,
+                "height": 968,
+                "alt": "Bridgepay asks if you are paying or want payment"
+              },
+              {
+                "src": "/home/work/bridgepay-progress.webp",
+                "width": 446,
+                "height": 1072,
+                "alt": "An escrow in progress, with the money on hold"
+              },
+              {
+                "src": "/home/work/bridgepay-list.webp",
+                "width": 444,
+                "height": 966,
+                "alt": "All escrows and transfers in one list"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "One question first",
+                "text": [
+                  "Are you paying, or do you want payment? The rest of the flow follows from that answer."
+                ]
+              },
+              {
+                "label": "Always clear",
+                "text": [
+                  "Deposit, hold, release. Both people see the same three steps and what the other has done."
+                ]
+              },
+              {
+                "label": "No account needed",
+                "text": [
+                  "The other person may not be on Bridgepay, so I designed a way in for them too."
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "quote",
+            "quote": "He goes the extra mile to make sure the results surpass your expectations.",
+            "name": "Alabi Hafeez",
+            "from": "CEO, Bridgepay"
+          }
+        ]
+      }
+    ],
+    "end": {
+      "title": "What happened",
+      "text": [
+        "The escrow product did not ship. The founder kept bringing me in for product advice, and later asked me to be his design partner at a Lagos Business School innovation bootcamp. Our team won an award there."
+      ]
+    }
+  },
+  {
+    "slug": "urban",
+    "name": "Urban",
+    "line": "Travel between states, made clear.",
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Product design, for riders and drivers"
+      },
+      {
+        "label": "Time",
+        "value": "2025"
+      },
+      {
+        "label": "Status",
+        "value": "Live since 2026 at urban.ng",
+        "href": "https://www.urban.ng/"
+      }
+    ],
+    "cover": {
+      "src": "/home/work/urban-cover.webp",
+      "width": 2400,
+      "height": 1707,
+      "alt": "Urban, a traveler with a suitcase"
+    },
+    "statement": "I was hired to manage the project. I kept running into the interface, and it was rough. So I texted the founder and offered to fix it. That became a full redesign of both apps.",
+    "chapters": [
+      {
+        "title": "Fix the confusion, not the whole system",
+        "blocks": [
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "The limit",
+                "text": [
+                  "Part of the product was already built, and every change to its structure cost the team time and money."
+                ]
+              },
+              {
+                "label": "The approach",
+                "text": [
+                  "I looked for the few changes that would remove the most confusion and risk, and left the rest where it was."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Three tabs were the same thing",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "phones",
+            "ground": "#e4e2dd",
+            "shots": [
+              {
+                "src": "/home/work/urban-before-trips.webp",
+                "width": 388,
+                "height": 838,
+                "alt": "The old Trips tab"
+              },
+              {
+                "src": "/home/work/urban-before-records.webp",
+                "width": 388,
+                "height": 838,
+                "alt": "The old Records tab"
+              },
+              {
+                "src": "/home/work/urban-before-requests.webp",
+                "width": 388,
+                "height": 838,
+                "alt": "The old Requests tab"
+              }
+            ],
+            "note": "Before. Trips, Records and Requests"
+          },
+          {
+            "kind": "plate",
+            "fit": "phones",
+            "ground": "#cfe8c9",
+            "shots": [
+              {
+                "src": "/home/work/urban-requests.webp",
+                "width": 536,
+                "height": 1270,
+                "alt": "New requests a driver can apply for"
+              },
+              {
+                "src": "/home/work/urban-trips.webp",
+                "width": 536,
+                "height": 1484,
+                "alt": "Trips, scheduled and past"
+              },
+              {
+                "src": "/home/work/urban-trip.webp",
+                "width": 460,
+                "height": 988,
+                "alt": "The next trip, ready on the home screen"
+              }
+            ],
+            "note": "After. A request becomes a trip, then history"
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "How it really works",
+                "text": [
+                  "I first imagined drivers racing to accept a ride. But these drivers work shifts for an agency and apply for the trips they want. The wrong model would have fought the business."
+                ]
+              },
+              {
+                "label": "The decision",
+                "text": [
+                  "A trip starts as a request, becomes a trip and ends as history. Five tabs became four, and the next trip waits on the home screen."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Numbers a driver can use",
+        "blocks": [
+          {
+            "kind": "pair",
+            "plates": [
+              {
+                "fit": "phones",
+                "ground": "#e4e2dd",
+                "shots": [
+                  {
+                    "src": "/home/work/urban-numbers-before.webp",
+                    "width": 718,
+                    "height": 1806,
+                    "alt": "The old dashboard, seven number cards"
+                  }
+                ],
+                "note": "Before"
+              },
+              {
+                "fit": "phones",
+                "ground": "#cfe8c9",
+                "shots": [
+                  {
+                    "src": "/home/work/urban-numbers-after.webp",
+                    "width": 576,
+                    "height": 1758,
+                    "alt": "The new account page, with hours, fuel and acceptance rate"
+                  }
+                ],
+                "note": "After"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "The question",
+                "text": [
+                  "I asked of every card, what does the driver do with this? A count of rejected applications helps nobody. Three of those counts became one acceptance rate."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Designed for these roads",
+        "blocks": [
+          {
+            "kind": "pair",
+            "wide": "right",
+            "plates": [
+              {
+                "fit": "phones",
+                "ground": "#f3d3d6",
+                "shots": [
+                  {
+                    "src": "/home/work/urban-empty.webp",
+                    "width": 460,
+                    "height": 1107,
+                    "alt": "The driver’s home, with SOS at the top"
+                  }
+                ],
+                "note": "SOS is one tap from home"
+              },
+              {
+                "fit": "phones",
+                "ground": "#cfe8c9",
+                "shots": [
+                  {
+                    "src": "/home/work/urban-results.webp",
+                    "width": 466,
+                    "height": 995,
+                    "alt": "Trips between two states, with the parks named"
+                  },
+                  {
+                    "src": "/home/work/urban-seats.webp",
+                    "width": 466,
+                    "height": 995,
+                    "alt": "Choosing a seat on a 12 seater bus"
+                  }
+                ],
+                "note": "The park and the seat, before you pay"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "In danger",
+                "text": [
+                  "Nobody opens three menus in an emergency. One tap sends the driver’s location to Urban and to the authorities. It still depends on the response, but before there was nothing."
+                ]
+              },
+              {
+                "label": "At a checkpoint",
+                "text": [
+                  "Officials sometimes keep a driver’s papers to get money. Having them in the app changes who has the upper hand."
+                ]
+              },
+              {
+                "label": "At the park",
+                "text": [
+                  "One city has many parks, so the trip card names the exact one. The rider also sees the cost of extra luggage before paying, not at the gate."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "When the payment gets stuck",
+        "blocks": [
+          {
+            "kind": "pair",
+            "wide": "left",
+            "plates": [
+              {
+                "fit": "phones",
+                "ground": "#0b5a16",
+                "shots": [
+                  {
+                    "src": "/home/work/urban-almost.webp",
+                    "width": 1054,
+                    "height": 1305,
+                    "alt": "Your trip is almost ready, with payment received and details being confirmed"
+                  }
+                ]
+              },
+              {
+                "fit": "phones",
+                "ground": "#cfe8c9",
+                "shots": [
+                  {
+                    "src": "/home/work/urban-home.webp",
+                    "width": 698,
+                    "height": 1711,
+                    "alt": "The rider’s home, with the pending trip on it"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "The worry",
+                "text": [
+                  "You sent the money and nothing happened. A pending trip now stays on the home screen and shows exactly which step it is on."
+                ]
+              },
+              {
+                "label": "Left open",
+                "text": [
+                  "Two people can still try to book the same seat. I flagged that for the engineers and did not pretend a screen could solve it."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "end": {
+      "title": "What happened",
+      "text": [
+        "Urban went live in 2026 without a costly rebuild. The team found it simpler than what they had, which was the point."
+      ]
+    }
+  },
+  {
+    "slug": "customer-support-platform",
+    "name": "PowerCS",
+    "line": "A big vision, cut down to a first version.",
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Product design"
+      },
+      {
+        "label": "Time",
+        "value": "2025"
+      },
+      {
+        "label": "Status",
+        "value": "Paused before it was built"
+      }
+    ],
+    "cover": {
+      "src": "/home/work/powercs-cover.webp",
+      "width": 2400,
+      "height": 1800,
+      "alt": "The PowerCS dashboard, with chat numbers and an activity log"
+    },
+    "statement": "There was no design and no flow. There was one very long document the founder had been updating for months, and a clear idea. Connect businesses with trained customer service people.",
+    "chapters": [
+      {
+        "title": "Decide what the first version is",
+        "blocks": [
+          {
+            "kind": "plate",
+            "fit": "screen",
+            "ground": "#ffd0dc",
+            "shots": [
+              {
+                "src": "/home/work/powercs-close.webp",
+                "width": 1440,
+                "height": 1117,
+                "alt": "The dashboard up close, with chats, time used and who is available"
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "rows": [
+              {
+                "label": "The document",
+                "text": [
+                  "I went through it with the founder until the first version was something we could really build."
+                ]
+              },
+              {
+                "label": "Getting started",
+                "text": [
+                  "I made the setup shorter. I also let people shape it as they go, because we value what we help to make."
+                ]
+              },
+              {
+                "label": "The dashboard",
+                "text": [
+                  "It took shape around how the founder wanted the company to feel."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "end": {
+      "title": "What happened",
+      "text": [
+        "The project paused before it was built. The founder left with a clear first version and a direction to pick up again, and I was reminded how much I enjoy working directly with founders."
+      ]
+    }
+  }
+]

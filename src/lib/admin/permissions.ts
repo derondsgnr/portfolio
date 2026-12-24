@@ -9,6 +9,8 @@ export type AdminCapability =
 
 const CONTENT_MANAGER_ALLOWED_ADMIN_PREFIXES = [
   "/admin",
+  "/admin/home",
+  "/admin/work",
   "/admin/blog",
   "/admin/case-studies",
   "/admin/media",
@@ -24,6 +26,8 @@ const CONTENT_MANAGER_ALLOWED_ADMIN_PREFIXES = [
 ];
 
 const CONTENT_MANAGER_ALLOWED_CONTENT_PATHS = new Set<string>([
+  "content/new-home.json",
+  "content/new-work.json",
   "content/blog.json",
   "content/blog-categories.json",
   "content/blog-series.json",

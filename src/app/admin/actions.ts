@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidateTag } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { createAdminSession, getAdminCookieName, getAdminCookieValue, getAdminSession } from "@/lib/admin/auth";
 import { updateGitHubFile, getGitHubFile } from "@/lib/admin/github";
@@ -15,6 +16,9 @@ import {
   isSameOriginMutation,
   registerLoginFailure,
 } from "@/lib/admin/security";
+
+import { checkHome, checkWork, tidy, type Problem } from "@/components/new-home/check";
+import { NEW_PAGES_TAG } from "@/lib/content/new-home";
 
 let blogSaveQueue: Promise<void> = Promise.resolve();
 
@@ -126,6 +130,22 @@ export async function loadContent(path: string): Promise<string | null> {
   }
   const result = await getGitHubFile(path);
   return result?.content ?? null;
+}
+
+/** The new home and project pages. A save that would break a page is refused, whoever sent it. */
+async function saveNewPage(file: string, data: unknown, check: (v: unknown) => Problem[], message: string): Promise<{ ok: boolean; error?: string }> {
+  const clean = tidy(data);
+  const [problem] = check(clean);
+  if (problem) return { ok: false, error: `${problem.at}: ${problem.says}` };
+  const result = await saveContent(`content/${file}`, JSON.stringify(clean, null, 2) + "\n", message);
+  if (result.ok) revalidateTag(NEW_PAGES_TAG);
+  return result;
+}
+export async function saveNewHome(data: unknown) {
+  return saveNewPage("new-home.json", data, checkHome, "Update new home");
+}
+export async function saveNewWork(data: unknown) {
+  return saveNewPage("new-work.json", data, checkWork, "Update new project pages");
 }
 
 export async function saveProjects(projects: unknown[], message?: string): Promise<{ ok: boolean; error?: string }> {

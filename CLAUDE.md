@@ -18,6 +18,26 @@
 
 These are the non-negotiable visual and interaction principles. Every change must respect them.
 
+> **Exception: the new home and its project pages (`/preview/home`, `/preview/work/[slug]`,
+> `src/components/new-home/`), December 2026.** Deron chose a new
+> direction for the home page: white page, Hanken Grotesk, drawn characters, one blue room. The dark rules below do
+> not apply to it. They still apply to `/admin` and every page not yet moved over. Rules for the new home:
+> - Copy and pictures live in `content/new-home.json`, edited at `/admin/home`. `content.ts` holds its types and the few
+>   fixed parts (color kit, Lake drawings). The two demos, the characters and the order of sections stay in code. Styles sit under `.site` in `new-home.css`.
+> - `Providers` skips its dark wrapper for this route, because `overflow-x-hidden` stops the bar from sticking.
+> - `bring-to-life.ts` and `motion.ts` add behavior to server-drawn markup. Keep React state out of parts they animate.
+> - Aiwork pictures are stand-ins from its public sites until Deron picks the screens. No customer data.
+> - Loader: `src/lib/content/new-home.ts`. The pages are static, and a save clears them (`NEW_PAGES_TAG`). `check.ts` runs in
+>   the editor, on save and on load; a file that fails it is ignored and the copy from the build shows instead.
+> - Links in the content say `/work/...`; `link()` points them at `CASE`, so launch only changes `HOME` and `CASE`.
+> - `k-*` classes on the home name a place on the page, not a project, so projects can trade places.
+> - Admin saves on a Vercel preview go to that preview's own branch. `LOCAL_CONTENT=1` saves to `content/` on your computer.
+> - Project pages: words and pictures live in `content/new-work.json`, edited at `/admin/work`, cut down from `content/case-studies.json`. Editing
+>   one does not change the other. Shape: name, facts, one picture, one statement, chapters named by what was decided,
+>   an honest end, next project. No characters, no big-number tiles, no placeholders.
+> - `moves.ts` holds the movement both pages share. `HOME` and `CASE` in `content.ts` are the addresses to change at launch.
+> - No real person's email, phone number or income in a picture. Cover it or choose another.
+
 ### Visual Language
 - **Dark-first.** Background `#121316`, foreground `#F0F0F0`. No light mode. No gray washes. (Panels/cards sit *above* the page — `#16171B`/`#17181C`; never darker than the background.)
 - **Spline palette — lime primary + rotating accents.** Primary accent is lime `#ECFF95` (CTAs, focus states, highlights, active tabs, links) with purple `#904FD3` as the secondary brand / gradient partner. Three pill colors — orange `#E5A94E`, mint `#95FFA5`, pink `#D34F79` — rotate across accents via `src/lib/pill-palette.ts` (`pillAt(index)` / `pillFor(key)`). Restrained canvas, colorful accents — do **not** tint large surfaces or body text; color lives in the accents, not the background. (Superseded the gold-only rule; see Decisions Log 2026-07.)
@@ -107,6 +127,8 @@ All public content lives as **JSON files in `content/`**. Each file has a loader
 
 ```
 content/
+  new-home.json     → New home page. Edited at `/admin/home`.
+  new-work.json     → New project pages, in order. Edited at `/admin/work`. `hidden: true` keeps one off the site.
   nav.json          → Navigation links
   theme.json        → Color, font, spacing + typography (line-height/letter-spacing) tokens
   global.json       → Footer, social links, CTA label

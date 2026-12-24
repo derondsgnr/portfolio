@@ -1,0 +1,225 @@
+/*
+ * The opening, and the resting states the exits move from.
+ * The opening is CSS only, so it starts with the first paint and needs no script.
+ */
+.site .many {
+  position: relative;
+  display: inline-block;
+}
+.site .crowd {
+  position: absolute;
+  left: calc(100% + 0.92em);
+  bottom: 0.13em;
+  height: 1.1em;
+  width: 2.4em;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+.site .crowd i {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--i) * 0.46em);
+  z-index: calc(4 - var(--i));
+  height: 0.84em;
+  aspect-ratio: 1.12;
+}
+.site .crowd svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.site .id img {
+  position: relative;
+  z-index: 7;
+  transform-origin: 0 0;
+}
+.site .bar:not(.alone) ~ .home .id img {
+  visibility: hidden;
+}
+/* The photo is already in place when the bar takes it, so only the name moves. */
+.site .me img,
+.site .alone .me {
+  transition: none;
+}
+.site .me span {
+  transition:
+    transform 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 200ms ease;
+}
+.site .alone .me {
+  transform: none;
+}
+.site .alone .me span {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.site .first .perch {
+  z-index: 1;
+}
+.site .case .stage {
+  transform-origin: 50% 100%;
+}
+.site .case .pic {
+  transform-origin: 50% 100%;
+}
+
+/* Characters leave the way people do: they duck. */
+.site .intro .bit {
+  overflow: hidden;
+}
+.site .intro .bit svg {
+  transition: transform 420ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.site .intro .duck svg {
+  transform: translateY(104%);
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site .me span,
+  .site .intro .bit svg {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site .rise {
+    display: inline-block;
+    animation: rise 620ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+  /* Large words come up from behind their own baseline and fill with ink. */
+  .site h1 .rise,
+  .site h2 .rise {
+    animation: ink 900ms cubic-bezier(0.22, 1, 0.3, 1) backwards;
+  }
+  .site .crowd {
+    display: flex;
+  }
+  .site .crowd i {
+    transform: translateY(104%);
+    animation: crowd 1700ms linear calc(760ms + var(--i) * 80ms);
+  }
+  .site .many.again .crowd i {
+    animation-name: crowd-again;
+  }
+  .site .id {
+    animation: settle 460ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+  .site .intro .who,
+  .site .intro .bit {
+    animation: arrive 520ms cubic-bezier(0.3, 1.4, 0.5, 1) 760ms backwards;
+  }
+  .site .intro .who {
+    animation-delay: 660ms;
+  }
+  .site .intro .bit:not(.pet) {
+    animation-delay: 900ms;
+  }
+  .site .intro .mini {
+    animation: drawing 420ms cubic-bezier(0.23, 1, 0.32, 1) 640ms backwards;
+  }
+  .site .first .pic {
+    animation: stand 1000ms cubic-bezier(0.22, 1, 0.3, 1) 420ms backwards;
+  }
+  .site .first .cap {
+    animation: settle 460ms cubic-bezier(0.23, 1, 0.32, 1) 900ms backwards;
+  }
+  .site .first .thumbs button {
+    animation: deal-right 760ms cubic-bezier(0.22, 1, 0.3, 1) calc(860ms + var(--i) * 70ms) backwards;
+  }
+  .site .demo [data-step] {
+    animation: settle 320ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 1239px) {
+  .site .first .thumbs button {
+    animation-name: deal-down;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em);
+  }
+}
+@keyframes ink {
+  from {
+    transform: translateY(1.02em);
+    clip-path: inset(-0.2em -0.1em 1.02em);
+    font-weight: 180;
+  }
+  to {
+    clip-path: inset(-0.2em -0.1em -0.3em);
+  }
+}
+@keyframes crowd {
+  0% {
+    transform: translateY(104%);
+    animation-timing-function: cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+  28%,
+  70% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.6);
+  }
+  100% {
+    transform: translateY(104%);
+  }
+}
+@keyframes crowd-again {
+  0% {
+    transform: translateY(104%);
+    animation-timing-function: cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+  28%,
+  70% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.6);
+  }
+  100% {
+    transform: translateY(104%);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(35%) scale(0.8);
+  }
+}
+@keyframes drawing {
+  from {
+    opacity: 0;
+    transform: rotate(8deg) translateY(8px);
+  }
+}
+@keyframes stand {
+  from {
+    opacity: 0;
+    transform: perspective(1600px) translateY(70px) rotateX(-24deg) scale(0.94);
+  }
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes deal-right {
+  from {
+    opacity: 0;
+    transform: translate(-128%, calc((2 - var(--i)) * 55%)) rotate(calc((var(--i) - 2) * 7deg));
+  }
+}
+@keyframes deal-down {
+  from {
+    opacity: 0;
+    transform: translate(calc((2 - var(--i)) * 55%), -130%) rotate(calc((var(--i) - 2) * 7deg));
+  }
+}
