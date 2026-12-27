@@ -1,12 +1,11 @@
 {
   "seo": {
-    "title": "Deron, AI product designer",
+    "title": "Deron, AI product designer and product manager",
     "description": ""
   },
   "intro": {
     "name": "Deron",
-    "role": "AI product designer",
-    "place": "Head of Product at Aiwork",
+    "role": "Product builder",
     "picture": {
       "src": "/home/deron.webp",
       "width": 240,
@@ -14,8 +13,8 @@
       "alt": "Deron"
     },
     "title": [
-      "I design products,",
-      "and I contain multitudes."
+      "I design, manage and lead",
+      "AI products, because I care."
     ],
     "lines": [
       "I color often,",
@@ -24,7 +23,7 @@
     ]
   },
   "work": {
-    "title": "I want to build great things,",
+    "title": "I love to build great things, and do hard things.",
     "first": {
       "id": "aiwork",
       "name": "Aiwork",
@@ -223,6 +222,33 @@
       }
     ]
   },
+  "thinking": {
+    "title": "The thinking behind the work",
+    "ride": {
+      "title": "Drivers cancel when the trip does not pay",
+      "text": "I studied four ride apps and found the same problem. JET shows the destination and the pay before a driver accepts. The cost is that some trips get skipped.",
+      "link": {
+        "name": "Read about JET",
+        "href": "/work/jet-ride-hailing-from-messy-brief-to-5-user-ecosystem"
+      }
+    },
+    "trip": {
+      "title": "Three tabs were the same trip",
+      "text": "Request, Trips and Records were one trip at three moments. Now a request becomes a trip, then history.",
+      "link": {
+        "name": "Read about Urban",
+        "href": "/work/urban"
+      }
+    },
+    "menu": {
+      "title": "I was wrong about the menu",
+      "text": "I wanted the AI guide to replace most of it. The team told me some users do not trust AI. Now each role keeps five daily things, and the guide is optional.",
+      "link": {
+        "name": "Read about CareerEdge",
+        "href": "/work/careeredge"
+      }
+    }
+  },
   "visuals": {
     "title": "Visual work",
     "items": [
@@ -402,8 +428,8 @@
     ]
   },
   "strengths": {
-    "title": "great ecosystems,",
-    "line": "I do product work across the board. These are my strengths.",
+    "title": "What I do best",
+    "line": "I do product work across the board, from the first plan to the launch.",
     "check": {
       "title": "I design AI that people can check",
       "text": "AI gets things wrong, so I design for that. It says how sure it is, a person decides, and it learns. My own product, Dara, works on the same idea.",
@@ -415,14 +441,6 @@
     "build": {
       "title": "I build what I design",
       "text": "I built the whole CareerEdge front end in code with AI, as its only designer. Now I am building our design system the same way. Change one thing here and everything follows."
-    },
-    "plan": {
-      "title": "I turn a big vision into a clear plan",
-      "text": "JET came to me as an idea with no business model. I studied Uber, Bolt, inDrive and Grab to find where people are let down. On JET, a driver sees the destination and the fare before accepting a trip.",
-      "link": {
-        "name": "Read about JET",
-        "href": "/work/jet-ride-hailing-from-messy-brief-to-5-user-ecosystem"
-      }
     },
     "reach": {
       "title": "I bring products to people",
@@ -436,7 +454,7 @@
     }
   },
   "people": {
-    "title": "great people.",
+    "title": "I care about people.",
     "lead": {
       "title": "I lead teams to a high standard",
       "text": "I think of the standards of the products I use and love, and I ask myself if this will be acceptable by them."

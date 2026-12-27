@@ -4,10 +4,12 @@ import { BLUE, CAST, CHARACTERS, DOG, HEADS, LIME, SMILEY, castBox, characterSvg
 import { CORNERS, DRAWINGS, HUES, LAKE, lakeAt, link, type HomeContent, type Project, type Strength } from "./content";
 import { Bar, Go } from "./bar";
 import { HomeStage } from "./home-stage";
+import { Thinking } from "./thinking";
 import { TrustDemo } from "./trust-demo";
 import "./new-home.css";
 import "./type.css";
 import "./motion.css";
+import "./thinking.css";
 
 const html = (who: number, box: Box) => ({ __html: characterSvg(who, box) });
 const lake = (sheet: string, place: number) => ({ backgroundImage: `url(${sheet})`, backgroundPosition: lakeAt(place) });
@@ -98,7 +100,8 @@ function Case({ work, look, sizes, thumb, first }: { work: Project; look: "aiwor
 
 function Hero({ intro }: { intro: HomeContent["intro"] }) {
   const [one, two] = intro.title;
-  const end = split(two);
+  // A one letter word stays with the last word, so neither is left alone on a line.
+  const end = split(two.replace(/ (\S) (\S+)$/, " $1\u00a0$2"));
   const lines = intro.lines.map(split);
   // Each word waits for the ones before it, across the whole line.
   const at = (line: number) => lines.slice(0, line).reduce((sum, l) => sum + l.count, 0);
@@ -124,7 +127,8 @@ function Hero({ intro }: { intro: HomeContent["intro"] }) {
         <Image className="face0" src={intro.picture.src} width={48} height={48} alt={intro.picture.alt} priority />
         <p>
           <b>{intro.name}</b>
-          {intro.role}, <span className="nb">{intro.place}</span>
+          {intro.role}
+          {intro.place ? <>, <span className="nb">{intro.place}</span></> : null}
         </p>
       </div>
       <h1>
@@ -291,7 +295,7 @@ function Kit() {
 }
 
 function About({ strengths }: { strengths: HomeContent["strengths"] }) {
-  const { check, build, plan, reach } = strengths;
+  const { check, build, reach } = strengths;
   return (
     <section id="about" className="chap">
       <h2 className="big">{strengths.title}</h2>
@@ -312,38 +316,16 @@ function About({ strengths }: { strengths: HomeContent["strengths"] }) {
         </div>
         <Kit />
       </article>
-      <div className="pair two2">
-        <article>
-          <div className="show">
-            <div className="paper" aria-hidden="true">
-              <div className="long">
-                {Array.from({ length: 13 }, (_, i) => (
-                  <i key={i} />
-                ))}
-              </div>
-              <svg viewBox="0 0 60 20">
-                <path d="M2 10H56M48 3l8 7-8 7" fill="none" stroke="#161514" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <div className="short">
-                <b />
-                <b />
-                <b />
-              </div>
-            </div>
-          </div>
-          <h3>{plan.title}</h3>
-          <p>{plan.text}</p>
-          <More to={plan.link} />
-        </article>
-        <article id="mimiq">
-          <div className="show web">
-            <Image src={reach.picture.src} width={reach.picture.width} height={reach.picture.height} alt={reach.picture.alt} sizes="(max-width: 760px) 100vw, 584px" quality={90} />
-          </div>
+      <article className="sys" id="mimiq">
+        <div>
           <h3>{reach.title}</h3>
           <p>{reach.text}</p>
           <More to={reach.link} />
-        </article>
-      </div>
+        </div>
+        <div className="show web">
+          <Image src={reach.picture.src} width={reach.picture.width} height={reach.picture.height} alt={reach.picture.alt} sizes="(max-width: 1239px) 100vw, 852px" quality={90} />
+        </div>
+      </article>
     </section>
   );
 }
@@ -474,6 +456,7 @@ export function NewHome({ home }: { home: HomeContent }) {
       <main className="home">
         <Hero intro={home.intro} />
         <Work work={home.work} />
+        <Thinking thinking={home.thinking} />
         <Visuals visuals={home.visuals} industries={home.industries} />
         <About strengths={home.strengths} />
         <People people={home.people} />

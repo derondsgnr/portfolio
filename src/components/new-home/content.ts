@@ -17,13 +17,15 @@ export type Strength = { title: string; text: string; link?: Links };
 export type HomeContent = {
   seo: { title: string; description: string };
   /** The last word of each title line and small line sits beside a drawing. */
-  intro: { name: string; role: string; place: string; picture: Picture; title: string[]; lines: string[] };
+  intro: { name: string; role: string; place?: string; picture: Picture; title: string[]; lines: string[] };
   work: { title: string; first: Project; pair: Project[]; wide: Project; small: SmallProject[] };
+  /** One decision each, beside the demo that shows it. */
+  thinking: { title: string; ride: Strength; trip: Strength; menu: Strength };
   /** `alt` is what a screen reader hears, `name` is the short label people see. */
   visuals: { title: string; items: (Picture & { id: string; name: string })[] };
   /** `peek` is the picture that shows on hover. */
   industries: { title: string; items: { name: string; work: { name: string; href: string; peek: string }[] }[] };
-  strengths: { title: string; line: string; check: Strength; build: Strength; plan: Strength; reach: Strength & { picture: Picture } };
+  strengths: { title: string; line: string; check: Strength; build: Strength; reach: Strength & { picture: Picture } };
   people: { title: string; lead: Strength; read: string };
   wall: { ask: string; words: { quote: string; name: string; from: string }[] };
   lake: { title: string };

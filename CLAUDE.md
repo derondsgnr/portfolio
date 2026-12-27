@@ -23,7 +23,7 @@ These are the non-negotiable visual and interaction principles. Every change mus
 > direction for the home page: white page, Hanken Grotesk, drawn characters, one blue room. The dark rules below do
 > not apply to it. They still apply to `/admin` and every page not yet moved over. Rules for the new home:
 > - Copy and pictures live in `content/new-home.json`, edited at `/admin/home`. `content.ts` holds its types and the few
->   fixed parts (color kit, Lake drawings). The two demos, the characters and the order of sections stay in code. Styles sit under `.site` in `new-home.css`.
+>   fixed parts (color kit, Lake drawings). The demos (`trust-demo.tsx`, `thinking.tsx`, the color kit), the characters and the order of sections stay in code. Styles sit under `.site` in `new-home.css`.
 > - `Providers` skips its dark wrapper for this route, because `overflow-x-hidden` stops the bar from sticking.
 > - `bring-to-life.ts` and `motion.ts` add behavior to server-drawn markup. Keep React state out of parts they animate.
 > - Aiwork pictures are stand-ins from its public sites until Deron picks the screens. No customer data.

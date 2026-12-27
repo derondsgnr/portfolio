@@ -63,6 +63,10 @@ export function addMotion(stage: Stage) {
   });
   if (!wide) all(".fours article").forEach((a, i) => add(a, [a], () => stand(a, (i % 2) * 90)));
 
+  // The claims are said first, then the proof stands up beside them. Whole parts only, because React owns what is inside.
+  const why = one(".why");
+  add(why, [why], () => (up([...why.querySelectorAll(".claim")], 90), stand(why.querySelector(".try") as Element, 180)), true);
+
   // Visual work starts as one pile and spreads out.
   const gal = one(".gal");
   const shots = all(".shot");
@@ -139,28 +143,10 @@ export function addMotion(stage: Stage) {
     true,
   );
 
-  const long = one(".long");
-  const short = one(".short");
-  const arrow = one<SVGElement>(".paper svg");
-  const plan = long.closest("article") as HTMLElement;
-  const planWords = [...plan.children].slice(1);
-  add(
-    plan,
-    [long, short, arrow as unknown as HTMLElement, ...planWords],
-    () => {
-      go(long, { opacity: 0, transform: "translateY(60px)" });
-      [...long.children].forEach((l, i) => go(l, { transform: "scaleX(0)" }, { duration: 260, delay: 160 + i * 38 }));
-      go(arrow, { clipPath: "inset(0 100% 0 0)" }, { duration: 320, delay: 720 });
-      go(short, { opacity: 0, transform: "translateX(-60px)" }, { duration: 520, delay: 860 });
-      [...short.children].forEach((b, i) => go(b, { opacity: 0, transform: "translateX(-150px)" }, { duration: 560, delay: 960 + i * 90, easing: SPRING }));
-      up(planWords, 50, 200);
-    },
-    true,
-  );
   const web = one("#mimiq");
-  const [show, ...webWords] = [...web.children] as HTMLElement[];
+  const [webWords, show] = [...web.children] as HTMLElement[];
   show.style.transformOrigin = "50% 100%";
-  add(web, [show, ...webWords], () => (stand(show, wide ? 120 : 0), up(webWords, 50, 480)), true);
+  add(web, [web], () => (up([...webWords.children], 60, 120), stand(show)), true);
 
   // The green one pops up and reads. Each name turns black as its eyes pass.
   const lead = one(".lead2");
@@ -325,7 +311,7 @@ export function addMotion(stage: Stage) {
 
   leaving(stage, { wall, frame, gal, shots, end });
 
-  // Everyone stands up again when you point at "multitudes".
+  // Everyone stands up again when you point at the last word.
   const many = one(".many");
   many.addEventListener(
     "pointerenter",

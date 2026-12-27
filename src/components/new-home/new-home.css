@@ -590,8 +590,7 @@ body:has(.site) {
   max-width: 620px;
 }
 :where(.site) .cap p,
-:where(.site) .sys p,
-:where(.site) .two2 p {
+:where(.site) .sys p {
   color: #6b6863;
   margin-top: 4px;
 }
@@ -876,9 +875,6 @@ body:has(.site) {
   margin-left: 2px;
   background: #161514;
 }
-:where(.site) .two2 {
-  margin-top: 56px;
-}
 :where(.site) .show {
   height: 300px;
   border-radius: 10px;
@@ -892,60 +888,6 @@ body:has(.site) {
   height: 100%;
   object-fit: cover;
   object-position: left bottom;
-}
-:where(.site) .paper {
-  height: 100%;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 40px;
-}
-:where(.site) .long {
-  width: 170px;
-  height: 420px;
-  margin-top: 38px;
-  background: #fff;
-  padding: 20px 18px;
-  box-shadow:
-    0 1px 3px #0001,
-    0 10px 26px #0001;
-}
-:where(.site) .long i {
-  display: block;
-  height: 5px;
-  border-radius: 3px;
-  background: #d8d5cf;
-  margin-bottom: 13px;
-}
-:where(.site) .long i:nth-child(4n) {
-  width: 58%;
-}
-:where(.site) .paper svg {
-  width: 60px;
-  margin-top: 132px;
-}
-:where(.site) .short {
-  width: 190px;
-  margin-top: 68px;
-  background: #fff;
-  border-radius: 10px;
-  padding: 16px;
-  display: grid;
-  gap: 10px;
-  box-shadow:
-    0 1px 3px #0001,
-    0 10px 26px #0001;
-}
-:where(.site) .short b {
-  height: 34px;
-  border-radius: 7px;
-  background: #ff8fc7;
-}
-:where(.site) .short b:nth-child(2) {
-  background: #ffd12e;
-}
-:where(.site) .short b:nth-child(3) {
-  background: #3f6bff;
 }
 :where(.site) .lead2 {
   max-width: 32em;
@@ -1164,18 +1106,6 @@ body:has(.site) {
   :where(.site) .cast {
     gap: 16px;
   }
-  :where(.site) .paper {
-    gap: 20px;
-  }
-  :where(.site) .long {
-    width: 120px;
-  }
-  :where(.site) .paper svg {
-    width: 40px;
-  }
-  :where(.site) .short {
-    width: 140px;
-  }
   :where(.site) .case .stage {
     grid-template-columns: 1fr;
   }
@@ -1294,21 +1224,6 @@ body:has(.site) {
   }
   :where(.site) .cast {
     gap: 4px;
-  }
-  :where(.site) .paper {
-    gap: 18px;
-  }
-  :where(.site) .long {
-    width: 120px;
-    margin-top: 28px;
-  }
-  :where(.site) .paper svg {
-    width: 38px;
-    margin-top: 112px;
-  }
-  :where(.site) .short {
-    width: 124px;
-    margin-top: 62px;
   }
   :where(.site) .under {
     margin-top: -14px;
@@ -1787,9 +1702,6 @@ body:has(.site) {
   inset: 0;
   height: 100%;
 }
-:where(.site) .long i {
-  transform-origin: left;
-}
 .site .zoomed {
   background: #f4f3f1 center / cover;
 }
@@ -1969,7 +1881,7 @@ body:has(.site) {
 .site .under {
   margin-top: 0;
 }
-.site :is(.sys, .two2, .lead2) h3 + p {
+.site :is(.sys, .lead2) h3 + p {
   margin-top: 8px;
 }
 .site .hint {
@@ -2027,8 +1939,12 @@ body:has(.site) {
   .site #visuals {
     scroll-margin-top: 104px;
   }
-  /* The headline keeps its three lines, so everyone has room to step out. */
+  /* Short lines, so the last one leaves everyone room to step out. */
   .site .intro h1 {
-    max-width: 10.6em;
+    max-width: 7.5em;
   }
+}
+/* The title breaks before it reaches the one looking over the first picture. */
+.site .big.first {
+  max-width: 14.4em;
 }

@@ -80,7 +80,7 @@ export function checkHome(raw: unknown): Problem[] {
   const intro = bag(h.intro);
   c.text("Intro", intro.name, "Name");
   c.text("Intro", intro.role, "Role");
-  c.text("Intro", intro.place, "Where you work");
+  c.maybe("Intro", intro.place, "Where you work");
   c.picture("Intro", intro.picture, "Portrait");
   c.some("Intro", intro.title, "headline line", 2, 2).forEach((t, i) => c.text("Intro", t, `Headline line ${i + 1}`));
   c.some("Intro", intro.lines, "small line", 3, 3).forEach((t, i) => c.text("Intro", t, `Small line ${i + 1}`));
@@ -99,6 +99,12 @@ export function checkHome(raw: unknown): Problem[] {
     c.href(at, p.href);
     c.picture(at, p.cover);
   });
+
+  const thinking = bag(h.thinking);
+  c.text("Thinking", thinking.title, "Heading");
+  strength("Thinking, JET", thinking.ride);
+  strength("Thinking, Urban", thinking.trip);
+  strength("Thinking, CareerEdge", thinking.menu);
 
   const visuals = bag(h.visuals);
   c.text("Visual work", visuals.title, "Heading");
@@ -128,7 +134,6 @@ export function checkHome(raw: unknown): Problem[] {
   c.text("Strengths", strengths.line, "Line under the heading");
   strength("Strengths, AI", strengths.check);
   strength("Strengths, building", strengths.build);
-  strength("Strengths, planning", strengths.plan);
   strength("Strengths, marketing", strengths.reach);
   c.picture("Strengths, marketing", bag(strengths.reach).picture);
 

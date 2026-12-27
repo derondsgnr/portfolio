@@ -65,11 +65,11 @@ export function HomeEditor({ initial, pages, library, view }: Props) {
     <K extends keyof HomeContent>(key: K) =>
     (patch: Partial<HomeContent[K]>) =>
       set((v) => ({ ...v, [key]: { ...v[key], ...patch } }));
-  const [intro, work, visuals, industries, strengths, people, wall, contact] = [part("intro"), part("work"), part("visuals"), part("industries"), part("strengths"), part("people"), part("wall"), part("contact")];
+  const [intro, work, thinking, visuals, industries, strengths, people, wall, contact] = [part("intro"), part("work"), part("thinking"), part("visuals"), part("industries"), part("strengths"), part("people"), part("wall"), part("contact")];
   const swap = <T,>(list: T[], i: number, next: T) => list.map((x, j) => (j === i ? next : x));
   const four = [h.work.first, h.work.pair[0], h.work.pair[1], h.work.wide];
   const putFour = (p: Project[]) => work({ first: p[0], pair: [p[1], p[2]], wide: p[3] });
-  const strengthList = [h.strengths.check, h.strengths.build, h.strengths.plan, h.strengths.reach];
+  const strengthList = [h.strengths.check, h.strengths.build, h.strengths.reach];
 
   const sections: Section[] = [
     {
@@ -80,7 +80,7 @@ export function HomeEditor({ initial, pages, library, view }: Props) {
         <>
           <Text label="Name" value={h.intro.name} onChange={(name) => intro({ name })} />
           <Text label="Role" value={h.intro.role} onChange={(role) => intro({ role })} />
-          <Text label="Where you work" value={h.intro.place} onChange={(place) => intro({ place })} />
+          <Text label="Where you work" help="Leave this empty to show only your role." value={h.intro.place ?? ""} onChange={(place) => intro({ place })} />
           <PictureField label="Portrait" value={h.intro.picture} onChange={(picture) => intro({ picture })} />
           <Text label="Headline, first line" value={h.intro.title[0]} onChange={(t) => intro({ title: swap(h.intro.title, 0, t) })} />
           <Text label="Headline, second line" help="The character stands after its last word." value={h.intro.title[1]} onChange={(t) => intro({ title: swap(h.intro.title, 1, t) })} />
@@ -118,6 +118,22 @@ export function HomeEditor({ initial, pages, library, view }: Props) {
             </>
           )}
         </List>
+      ),
+    },
+    {
+      id: "thinking",
+      name: "Thinking",
+      at: "Thinking",
+      body: (
+        <>
+          <Text label="Heading" value={h.thinking.title} onChange={(title) => thinking({ title })} />
+          {(["ride", "trip", "menu"] as const).map((key, i) => (
+            <div key={key} className="space-y-5 border-t border-white/10 pt-6">
+              <h3 className="text-base font-medium">{["JET, beside the ride request", "Urban, beside the tabs", "CareerEdge, beside the menu"][i]}</h3>
+              <StrengthFields value={h.thinking[key]} onChange={(next) => thinking({ [key]: next })} pages={pages} />
+            </div>
+          ))}
+        </>
       ),
     },
     {
@@ -173,10 +189,10 @@ export function HomeEditor({ initial, pages, library, view }: Props) {
           <Text label="Heading" value={h.strengths.title} onChange={(title) => strengths({ title })} />
           <Text label="Line under the heading" value={h.strengths.line} onChange={(line) => strengths({ line })} />
           {strengthList.map((s, i) => {
-            const key = (["check", "build", "plan", "reach"] as const)[i];
+            const key = (["check", "build", "reach"] as const)[i];
             return (
               <div key={key} className="space-y-5 border-t border-white/10 pt-6">
-                <h3 className="text-base font-medium">{["AI, beside the demo", "Building, beside the color kit", "Planning", "Marketing"][i]}</h3>
+                <h3 className="text-base font-medium">{["AI, beside the demo", "Building, beside the color kit", "Marketing"][i]}</h3>
                 <StrengthFields value={s} onChange={(next) => strengths({ [key]: next })} pages={pages} />
                 {key === "reach" && <PictureField label="Picture" value={h.strengths.reach.picture} onChange={(picture) => strengths({ reach: { ...h.strengths.reach, picture } })} />}
               </div>

@@ -24,6 +24,15 @@
   height: 0.84em;
   aspect-ratio: 1.12;
 }
+/* Less room beside the headline, so two step out and stand closer. */
+@media (max-width: 1239px) {
+  .site .crowd i {
+    left: calc(var(--i) * 0.3em);
+  }
+  .site .crowd i:nth-child(n + 3) {
+    display: none;
+  }
+}
 .site .crowd svg {
   display: block;
   width: 100%;

@@ -65,7 +65,7 @@
   text-wrap: balance;
 }
 
-.site :is(.sys, .two2, .lead2) h3,
+.site :is(.sys, .lead2, .why) h3,
 .site .hung p {
   font-size: var(--t4);
   line-height: 1.22;
