@@ -1944,7 +1944,24 @@ body:has(.site) {
     max-width: 7.5em;
   }
 }
-/* The title breaks before it reaches the one looking over the first picture. */
-.site .big.first {
-  max-width: 14.4em;
+/* The headline stands alone. The work title is one line and sits with the work, not with the headline. */
+.site .intro {
+  padding-bottom: 136px;
+}
+.site #work .big {
+  margin-bottom: 40px;
+}
+@media (max-width: 1239px) {
+  /* The picture is narrower here, so the title stays above the one looking over it. */
+  .site #work .big {
+    margin-bottom: 88px;
+  }
+}
+@media (max-width: 760px) {
+  .site .intro {
+    padding-bottom: 88px;
+  }
+  .site #work .big {
+    margin-bottom: 56px;
+  }
 }
