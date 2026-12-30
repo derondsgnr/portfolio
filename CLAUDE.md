@@ -39,6 +39,7 @@ These are the non-negotiable visual and interaction principles. Every change mus
 > - Work, Craft and Now share `page-shell.tsx` and `pages.css`. `/work` is built from `new-home.json` and `new-work.json`, so it always
 >   matches the project pages (`projects.json` no longer feeds it). `/craft` is `craft.json` plus `explorations.json`, and skips a picture already shown.
 >   `/now` hides anything empty and says when it was last updated (`updated`, stamped on save).
+> - `src/app/not-found.tsx` is in this look too. It can show at any address, so `.lost` in `pages.css` hides the old dark frame around it.
 > - `moves.ts` holds the movement both pages share. `HOME` and `CASE` in `content.ts` are their addresses.
 > - No real person's email, phone number or income in a picture. Cover it or choose another.
 

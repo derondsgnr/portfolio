@@ -1,21 +1,26 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import { Hanken_Grotesk } from "next/font/google";
+import { Go } from "@/components/new-home/bar";
+import { HOME } from "@/components/new-home/content";
+import { PageShell } from "@/components/new-home/page-shell";
+import { getNav } from "@/lib/content/nav";
+import { getHome } from "@/lib/content/new-home";
 
-export default function NotFound() {
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
+
+export const metadata: Metadata = { title: "Page not found, by Deron" };
+
+/** Any broken link, and any page hidden in the admin. `lost` tells the old dark frame to stand aside (pages.css). */
+export default async function NotFound() {
+  const [home, nav] = await Promise.all([getHome(), getNav()]);
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#121316] px-6">
-      <h1 className="text-4xl md:text-6xl text-white mb-4" style={{ letterSpacing: "-0.02em" }}>
-        404
-      </h1>
-      <p className="text-[#666] text-sm mb-8" style={{ fontFamily: "monospace" }}>
-        Page not found
-      </p>
-      <Link
-        href="/"
-        className="text-[10px] tracking-[0.2em] text-[#ECFF95] border border-[#ECFF95]/30 px-4 py-2 hover:bg-[#ECFF95]/10 transition-colors"
-        style={{ fontFamily: "monospace" }}
-      >
-        BACK HOME
-      </Link>
+    <div className={`${hanken.variable} lost`}>
+      {/* Home is the main way on, so the list below leaves it out. */}
+      <PageShell home={home} nav={nav} path="/" name="Page not found" line="The link may be old or mistyped." head={4}>
+        <Go href={HOME} className="open">
+          Back to home
+        </Go>
+      </PageShell>
     </div>
   );
 }

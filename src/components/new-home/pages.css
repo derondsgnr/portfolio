@@ -30,6 +30,22 @@
   margin-top: 56px;
 }
 
+/* Page not found can show at any address, so the old dark frame around it steps aside: no side menu, no dark page. */
+.old-frame:has(.lost) {
+  background: none !important;
+  overflow: visible;
+}
+.old-frame:has(.lost) > :not(.old-page) {
+  display: none;
+}
+.old-page:has(.lost) {
+  margin: 0;
+  opacity: 1 !important;
+}
+.lost .site .pg-top {
+  padding-bottom: 36px;
+}
+
 /* Work: one row a project, the picture beside its name. */
 :where(.site) .wx {
   list-style: none;

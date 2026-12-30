@@ -60,7 +60,7 @@ export function Providers({ children, nav = [], global: globalConfig, sounds, te
     <SiteConfigProvider nav={effectiveNav} global={effectiveGlobal} logo={logo} hiddenPaths={hiddenPaths}>
     <TestimonialsProvider testimonials={testimonials}>
     <BookingProvider>
-      <div className="relative min-h-screen text-white overflow-x-hidden" style={{ backgroundColor: "var(--color-background)" }}>
+      <div className="old-frame relative min-h-screen text-white overflow-x-hidden" style={{ backgroundColor: "var(--color-background)" }}>
         {showSidebar && <GlobalSidebar />}
         {!isAdmin && !isPreview && <Navbar />}
         <AnimatePresence mode="wait">
@@ -71,7 +71,7 @@ export function Providers({ children, nav = [], global: globalConfig, sounds, te
             animate={{ opacity: 1 }}
             exit={isAdmin ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: isAdmin ? 0 : 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className={showSidebar ? "lg:ml-[260px]" : ""}
+            className={showSidebar ? "old-page lg:ml-[260px]" : "old-page"}
           >
             {children}
           </motion.div>
