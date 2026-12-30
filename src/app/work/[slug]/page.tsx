@@ -14,7 +14,7 @@ export const generateStaticParams = async () => (await getStories()).map(({ slug
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await getStory((await params).slug);
-  if (!found) return {};
+  if (!found) return { title: "Page not found, by Deron" };
   const { slug, name, statement, cover } = found.story;
   return shareCard({ path: `/work/${slug}`, title: `${name}, by Deron`, description: statement, picture: cover.src });
 }
