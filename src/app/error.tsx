@@ -1,46 +1,58 @@
 "use client";
 
-import { useEffect } from "react";
+import { startTransition, useEffect } from "react";
+import { Hanken_Grotesk } from "next/font/google";
+import { useRouter } from "next/navigation";
+import { HEADS, characterSvg } from "@/components/new-home/characters";
+import "@/components/new-home/new-home.css";
+import "@/components/new-home/type.css";
+import "@/components/new-home/motion.css";
+import "@/components/new-home/case.css";
+import "@/components/new-home/pages.css";
 
-export default function Error({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
+
+/** Needs nothing from the content files, because they may be what failed. `lost` tells the old dark frame to stand aside (pages.css). */
+export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  const router = useRouter();
   useEffect(() => {
     console.error("Unhandled error:", error);
   }, [error]);
 
+  // The refresh asks the server again. A reset alone would show the same failure.
+  const again = () =>
+    startTransition(() => {
+      router.refresh();
+      reset();
+    });
+
   return (
-    <div className="min-h-screen bg-[#121316] text-white flex items-center justify-center px-6">
-      <div className="text-center max-w-md">
-        <span
-          className="text-[10px] tracking-[0.3em] text-[#ECFF95] block mb-6"
-          style={{ fontFamily: "monospace" }}
-        >
-          ERROR
-        </span>
-        <h1
-          className="text-4xl md:text-6xl uppercase mb-6"
-          style={{ fontFamily: "var(--font-heading)", letterSpacing: "-0.03em" }}
-        >
-          Something broke
-        </h1>
-        <p
-          className="text-[#555] text-sm mb-10"
-          style={{ fontFamily: "monospace", lineHeight: 1.9 }}
-        >
-          An unexpected error occurred. This has been logged.
-        </p>
-        <button
-          onClick={reset}
-          className="text-[10px] tracking-[0.2em] px-6 py-3 border border-[#ECFF95] text-[#ECFF95] hover:bg-[#ECFF95] hover:text-[#121316] transition-all duration-300"
-          style={{ fontFamily: "monospace" }}
-        >
-          TRY AGAIN
-        </button>
+    <div className={`${hanken.variable} lost`}>
+      <div className="site">
+        <main className="pg pg-alone">
+          <header className="pg-top">
+            <h1>
+              Something broke{" "}
+              <span className="cs-line">
+                Try again, or come back in a few{" "}
+                <span className="nb">
+                  minutes.
+                  <span className="pg-face" dangerouslySetInnerHTML={{ __html: characterSvg(...HEADS[3]) }} />
+                </span>
+              </span>
+            </h1>
+          </header>
+          <div className="pg-ways">
+            <button type="button" className="open" onClick={again}>
+              Try again
+            </button>
+            {/* A full load, in case the page in hand is what broke. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/" className="open">
+              Back to home
+            </a>
+          </div>
+        </main>
       </div>
     </div>
   );

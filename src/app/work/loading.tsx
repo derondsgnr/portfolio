@@ -1,12 +1,21 @@
+import { Hanken_Grotesk } from "next/font/google";
+import "@/components/new-home/new-home.css";
+import "@/components/new-home/type.css";
+import "@/components/new-home/motion.css";
+import "@/components/new-home/case.css";
+import "@/components/new-home/pages.css";
+
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
+
+/** White from the first moment. The word waits a little, so a quick load never shows it. */
 export default function Loading() {
   return (
-    <div className="min-h-screen bg-[#121316] flex items-center justify-center">
-      <span
-        className="text-[10px] tracking-[0.3em] text-[#ECFF95]/40 animate-pulse"
-        style={{ fontFamily: "monospace" }}
-      >
-        LOADING
-      </span>
+    <div className={hanken.variable}>
+      <div className="site">
+        <p className="pg-wait" role="status">
+          Loading
+        </p>
+      </div>
     </div>
   );
 }

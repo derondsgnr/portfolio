@@ -45,6 +45,25 @@
 .lost .site .pg-top {
   padding-bottom: 36px;
 }
+/* No bar above these two, so the words start where a page's title would. */
+.site .pg-alone,
+.site .pg-wait {
+  padding-top: 92px;
+}
+.site .pg-ways {
+  display: flex;
+  gap: 28px;
+}
+.site .pg-wait {
+  margin-top: 72px;
+  color: var(--grey);
+  animation: pg-wait 200ms ease 400ms both;
+}
+@keyframes pg-wait {
+  from {
+    opacity: 0;
+  }
+}
 
 /* Work: one row a project, the picture beside its name. */
 :where(.site) .wx {
@@ -415,6 +434,9 @@ html:has(.vw[open]) {
 @media (max-width: 760px) {
   :where(.site) .pg-top {
     padding: 36px 0 48px;
+  }
+  .site .pg-wait {
+    margin-top: 36px;
   }
   .site .pg-end {
     margin-top: 104px;
