@@ -278,7 +278,9 @@ export async function saveBlogSeries(
 
 /** Now page config — persist to content/now.json via GitHub */
 export async function saveNow(data: unknown, message?: string): Promise<{ ok: boolean; error?: string }> {
-  const content = JSON.stringify(data, null, 2);
+  // The page says when it was last updated.
+  const updated = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" }).format(new Date());
+  const content = JSON.stringify({ ...(data as object), updated }, null, 2);
   return saveContent("content/now.json", content, message ?? "Update now page");
 }
 

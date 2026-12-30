@@ -19,6 +19,8 @@ export type NowConfig = {
   toolsToday: string[];
   activity: ActivityEntry[];
   todos: TodoItem[];
+  /** When it was last saved, so old notes never pass for today's. */
+  updated?: string;
 };
 
 const DEFAULT: NowConfig = {

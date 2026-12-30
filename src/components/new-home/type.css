@@ -225,6 +225,39 @@
   line-height: 1.4;
 }
 
+/* Work, Craft and Now. */
+.site .wx h2 {
+  font-size: var(--ts);
+  line-height: 1.12;
+  letter-spacing: -0.034em;
+  font-weight: 480;
+  text-wrap: pretty;
+}
+.site .cw-cap,
+.site .cw-play,
+.site .nw-key,
+.site .nw-days em,
+.site .nw-count,
+.site .nw-list li > span,
+.site .vw-tools button {
+  font-size: var(--t6);
+  line-height: 1.45;
+  letter-spacing: 0.002em;
+}
+.site .nw-list li > span,
+.site .nw-log dt {
+  font-variant-numeric: tabular-nums;
+}
+.site .nw-list li > span {
+  line-height: 25.5px;
+}
+.site :is(.cw-cap, .vw-foot) b {
+  font-weight: 500;
+}
+.site .hello .pg-more {
+  font-size: var(--t5);
+}
+
 @media (max-width: 1239px) {
   .site .wall .q1 p {
     font-size: 44px;
