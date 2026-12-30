@@ -32,10 +32,10 @@ export type HomeContent = {
   contact: { title: string; links: Links[] };
 };
 
-/** Where the new pages live. On launch these become "/" and "/work". */
-export const HOME = "/preview/home";
-export const CASE = "/preview/work";
-/** Content always says `/work/...`, so it stays right after launch. */
+/** Where these pages live. */
+export const HOME = "/";
+export const CASE = "/work";
+/** Content always says `/work/...`, wherever the pages live. */
 export const link = (href: string) => (href.startsWith("/work/") ? CASE + href.slice(5) : href);
 
 export const HUES = [

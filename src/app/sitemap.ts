@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
-import { getCaseStudies } from "@/lib/content/case-studies";
+import { getStories } from "@/lib/content/new-home";
 import { getBlogPosts, getBlogSeries } from "@/lib/content/blog";
 import { getHiddenNavPaths } from "@/lib/content/nav";
 
 const BASE_URL = "https://derondsgnr.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [caseStudies, blogPosts, series, hiddenPaths] = await Promise.all([
-    getCaseStudies(),
+  const [stories, blogPosts, series, hiddenPaths] = await Promise.all([
+    getStories(),
     getBlogPosts(),
     getBlogSeries(),
     getHiddenNavPaths(),
@@ -27,13 +27,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/about`, changeFrequency: "monthly", priority: 0.6 },
   ];
 
-  const caseStudyRoutes: MetadataRoute.Sitemap = caseStudies
-    .filter((cs) => cs.status !== "draft" && cs.status !== "archived")
-    .map((cs) => ({
-      url: `${BASE_URL}/work/${cs.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    }));
+  const caseStudyRoutes: MetadataRoute.Sitemap = stories.map((s) => ({
+    url: `${BASE_URL}/work/${s.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
 
   const blogPostRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,

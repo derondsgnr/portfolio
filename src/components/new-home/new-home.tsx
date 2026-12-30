@@ -348,7 +348,7 @@ function People({ people }: { people: HomeContent["people"] }) {
   );
 }
 
-function Wall({ wall }: { wall: HomeContent["wall"] }) {
+function Wall({ wall, email }: { wall: HomeContent["wall"]; email?: string }) {
   return (
     <section id="wall" className="wall" aria-label="What people say">
       <div className="glow" />
@@ -384,6 +384,11 @@ function Wall({ wall }: { wall: HomeContent["wall"] }) {
         <div className="hung gone" tabIndex={-1}>
           <p />
           <footer />
+          {email && (
+            <a className="off send" href={email}>
+              Email it to me
+            </a>
+          )}
           <button type="button" className="off">
             Take it down
           </button>
@@ -460,7 +465,7 @@ export function NewHome({ home }: { home: HomeContent }) {
         <Visuals visuals={home.visuals} industries={home.industries} />
         <About strengths={home.strengths} />
         <People people={home.people} />
-        <Wall wall={home.wall} />
+        <Wall wall={home.wall} email={home.contact.links.find((l) => l.href.startsWith("mailto:"))?.href} />
         <Lake title={home.lake.title} />
       </main>
       <Contact contact={home.contact} />

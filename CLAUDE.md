@@ -18,7 +18,7 @@
 
 These are the non-negotiable visual and interaction principles. Every change must respect them.
 
-> **Exception: the new home and its project pages (`/preview/home`, `/preview/work/[slug]`,
+> **Exception: the new home and its project pages (`/`, `/work/[slug]`,
 > `src/components/new-home/`), December 2026.** Deron chose a new
 > direction for the home page: white page, Hanken Grotesk, drawn characters, one blue room. The dark rules below do
 > not apply to it. They still apply to `/admin` and every page not yet moved over. Rules for the new home:
@@ -29,13 +29,14 @@ These are the non-negotiable visual and interaction principles. Every change mus
 > - Aiwork pictures are stand-ins from its public sites until Deron picks the screens. No customer data.
 > - Loader: `src/lib/content/new-home.ts`. The pages are static, and a save clears them (`NEW_PAGES_TAG`). `check.ts` runs in
 >   the editor, on save and on load; a file that fails it is ignored and the copy from the build shows instead.
-> - Links in the content say `/work/...`; `link()` points them at `CASE`, so launch only changes `HOME` and `CASE`.
+> - Links in the content say `/work/...`; `link()` points them at `CASE`. Live since 30 December 2026; the old `/preview/home` and `/preview/work/*` redirect.
+> - The old home is still at `/preview/transmission`. Its admin sections no longer change `/`, and `content/case-studies.json` no longer feeds `/work/[slug]`.
 > - `k-*` classes on the home name a place on the page, not a project, so projects can trade places.
 > - Admin saves on a Vercel preview go to that preview's own branch. `LOCAL_CONTENT=1` saves to `content/` on your computer.
 > - Project pages: words and pictures live in `content/new-work.json`, edited at `/admin/work`, cut down from `content/case-studies.json`. Editing
 >   one does not change the other. Shape: name, facts, one picture, one statement, chapters named by what was decided,
 >   an honest end, next project. No characters, no big-number tiles, no placeholders.
-> - `moves.ts` holds the movement both pages share. `HOME` and `CASE` in `content.ts` are the addresses to change at launch.
+> - `moves.ts` holds the movement both pages share. `HOME` and `CASE` in `content.ts` are their addresses.
 > - No real person's email, phone number or income in a picture. Cover it or choose another.
 
 ### Visual Language

@@ -1098,6 +1098,9 @@ body:has(.site) {
   align-self: start;
   text-decoration: underline;
 }
+.site .send + .off {
+  margin-top: 10px;
+}
 :where(.site) .lk {
   border: 0;
   padding-top: 80px;

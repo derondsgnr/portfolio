@@ -379,7 +379,7 @@ function kit({ root, one, all, signal }: Stage) {
   root.style.removeProperty("--pickink");
 }
 
-/** The empty frame on the blue wall. Words stay in this browser and are not sent anywhere yet. */
+/** The empty frame on the blue wall. Words stay in this browser until the visitor emails them. */
 function noteFrame({ one, still, signal }: Stage) {
   const frameEl = one(".frame");
   const ask = one(".ask");
@@ -405,6 +405,8 @@ function noteFrame({ one, still, signal }: Stage) {
       if (missing) return missing.focus();
       one(".hung p").textContent = words.value.trim();
       one(".hung footer").textContent = name.value.trim();
+      const send = hung.querySelector<HTMLAnchorElement>(".send");
+      if (send) send.href = `${send.href.split("?")[0]}?subject=${encodeURIComponent("Words for your wall")}&body=${encodeURIComponent(`${words.value.trim()}\n\n${name.value.trim()}`)}`;
       hung.classList.toggle("few", words.value.trim().length < 50);
       show(hung);
       hung.focus({ preventScroll: true });
@@ -416,7 +418,7 @@ function noteFrame({ one, still, signal }: Stage) {
     },
     { signal },
   );
-  one(".off").addEventListener("click", () => ((words.value = name.value = ""), back()), { signal });
+  one("button.off").addEventListener("click", () => ((words.value = name.value = ""), back()), { signal });
 }
 
 /** Twelve drawings to color in, by dragging over one or pressing it. */

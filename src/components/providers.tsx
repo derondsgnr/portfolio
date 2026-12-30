@@ -39,7 +39,7 @@ export function Providers({ children, nav = [], global: globalConfig, sounds, te
   const isHomepage = pathname === "/";
   // The new home and its project pages bring their own bar, a white page and their own movement. They must also stay out of the
   // overflow-x wrapper below, which would stop the bar from sticking.
-  const isNewHome = pathname === "/preview/home" || (pathname?.startsWith("/preview/work/") ?? false);
+  const isNewHome = pathname === "/" || (pathname?.startsWith("/work/") ?? false);
 
   // Show sidebar on all pages except: homepage (variation has its own),
   // admin panel, and /preview/* routes (each variation handles its own nav)

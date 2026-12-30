@@ -7,6 +7,13 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: projectRoot,
+  /** Test addresses the new pages had before launch. */
+  async redirects() {
+    return [
+      { source: "/preview/home", destination: "/", permanent: false },
+      { source: "/preview/work/:slug", destination: "/work/:slug", permanent: false },
+    ];
+  },
   async rewrites() {
     return [{ source: "/favicon.ico", destination: "/icon" }];
   },
