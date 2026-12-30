@@ -1,35 +1,32 @@
 import type { Metadata } from "next";
+import { Hanken_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
-import { getPageCopy } from "@/lib/content/copy";
-import { flattenedSortedCraftItems, getCraftDocument } from "@/lib/content/craft";
+import { craftShelves } from "@/components/new-home/craft-shelves";
+import { CraftWall } from "@/components/new-home/craft-wall";
+import { PageShell } from "@/components/new-home/page-shell";
+import { getCraftDocument } from "@/lib/content/craft";
 import { getExplorations } from "@/lib/content/explorations";
-import { getMedia } from "@/lib/content/media";
-import { isPathHidden } from "@/lib/content/nav";
-import { CraftPage } from "@/components/pages/craft-page";
+import { getNav, isPathHidden } from "@/lib/content/nav";
+import { getHome } from "@/lib/content/new-home";
+import { shareCard } from "@/lib/content/share-card";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/craft" },
-};
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
+
+const shelves = async () => craftShelves(await getCraftDocument(), await getExplorations());
+
+export async function generateMetadata(): Promise<Metadata> {
+  const picture = (await shelves())[0]?.pieces[0]?.image;
+  return shareCard({ path: "/craft", title: "Craft, by Deron", description: "The work between the work. Explorations, brand ideas and interface pieces.", picture });
+}
 
 export default async function Page() {
   if (await isPathHidden("/craft")) notFound();
-  const [copy, craftDocument, explorations, media] = await Promise.all([
-    getPageCopy("craft"),
-    getCraftDocument(),
-    getExplorations(),
-    getMedia(),
-  ]);
-  const craftListItems = flattenedSortedCraftItems(craftDocument);
+  const [home, nav, walls] = await Promise.all([getHome(), getNav(), shelves()]);
   return (
-    <>
-      <h1 className="sr-only">Craft — Visual Explorations</h1>
-      <CraftPage
-        copy={copy}
-        craftDocument={craftDocument}
-        craftListItems={craftListItems}
-        explorations={explorations}
-        media={media}
-      />
-    </>
+    <div className={hanken.variable}>
+      <PageShell home={home} nav={nav} path="/craft" name="Craft" line="The work between the work." head={0}>
+        <CraftWall shelves={walls} />
+      </PageShell>
+    </div>
   );
 }

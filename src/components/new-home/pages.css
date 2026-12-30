@@ -1,0 +1,514 @@
+/*
+ * Work, Craft and Now. Same page edges, colors and pace as the home and project pages.
+ * Sizes and weights of type are in type.css.
+ */
+:where(.site) .pg-top {
+  padding: 72px 0 88px;
+}
+:where(.site) .pg-top h1 {
+  max-width: 13em;
+  text-wrap: balance;
+}
+.site .pg-face {
+  display: inline-block;
+  width: 0.78em;
+  height: 0.72em;
+  margin-left: 0.18em;
+  vertical-align: -0.06em;
+}
+:where(.site) .pg-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.site .pg-end {
+  margin-top: 176px;
+  padding-bottom: 72px;
+}
+.site .hello .pg-more {
+  margin-top: 56px;
+}
+
+/* Work: one row a project, the picture beside its name. */
+:where(.site) .wx {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+:where(.site) .wx li {
+  border-top: 1px solid #e9e7e3;
+}
+:where(.site) .wx-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  padding: 32px 0;
+}
+:where(.site) .wx-pic {
+  grid-column: 1 / span 4;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+:where(.site) .wx-pic::after,
+:where(.site) .cw-pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(22 21 20 / 0.09);
+}
+.site .wx-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.3, 1);
+}
+:where(.site) .wx-text {
+  grid-column: 5 / span 8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+:where(.site) .wx-text h2 {
+  max-width: 17em;
+}
+:where(.site) .wx-facts {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  color: var(--grey);
+}
+.site .wx-more {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* Craft: a wall of pictures, each with its name under it. */
+:where(.site) .cw + .cw {
+  margin-top: 120px;
+}
+:where(.site) .cw h2 {
+  margin-bottom: 32px;
+}
+:where(.site) .cw-wall {
+  columns: 3;
+  column-gap: 24px;
+}
+:where(.site) .cw-masonry-2 .cw-wall {
+  columns: 2;
+}
+:where(.site) .cw-editorial-cover .cw-wall {
+  columns: auto;
+}
+:where(.site) .cw-list .cw-wall {
+  columns: auto;
+}
+.site .cw-piece {
+  display: block;
+  width: 100%;
+  margin: 0 0 40px;
+  text-align: left;
+  break-inside: avoid;
+  cursor: zoom-in;
+}
+:where(.site) .cw-pic {
+  display: block;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f4f3f1;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.site .cw-piece:active .cw-pic {
+  transform: scale(0.985);
+}
+.site .cw-piece:focus-visible {
+  outline: none;
+}
+.site .cw-piece:focus-visible .cw-pic {
+  outline: 2px solid #161514;
+  outline-offset: 3px;
+}
+:where(.site) .cw-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:where(.site) .cw-blank {
+  display: block;
+  aspect-ratio: 4 / 3;
+}
+:where(.site) .cw-play {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #fff;
+}
+:where(.site) .cw-cap {
+  display: block;
+  margin-top: 10px;
+}
+:where(.site) .cw-cap > span,
+:where(.site) .vw-foot p span {
+  color: var(--grey);
+  margin-left: 0.3em;
+}
+.site .cw-list .cw-piece {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  align-items: center;
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid #e9e7e3;
+}
+.site .cw-list .cw-pic img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* One picture, the whole window. */
+html:has(.vw[open]) {
+  overflow: hidden;
+}
+.site .vw {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px 40px max(20px, env(safe-area-inset-bottom));
+  border: 0;
+  background: #fff;
+  color: inherit;
+  overflow: hidden;
+}
+.site .vw[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+:where(.site) .vw-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  cursor: zoom-out;
+}
+.site .vw-stage > img {
+  display: block;
+  width: min(100cqw, 1200px, 100cqh * var(--shape));
+  height: auto;
+  aspect-ratio: var(--shape);
+  border-radius: 8px;
+  background: #f4f3f1 center / cover;
+  cursor: default;
+  box-shadow: 0 0 0 1px #00000014;
+}
+:where(.site) .vw-stage {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  container-type: size;
+}
+:where(.site) .vw-move {
+  width: min(100%, 1100px);
+  aspect-ratio: 16 / 9;
+  max-height: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+:where(.site) .vw-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+:where(.site) .vw-tools {
+  display: flex;
+  gap: 24px;
+  flex: none;
+}
+.site .vw-tools button {
+  min-height: 44px;
+  color: var(--grey);
+  touch-action: manipulation;
+}
+.site .vw-tools button:focus-visible {
+  outline: 2px solid #161514;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Now: a label on the left, the facts on the right, like a project page. */
+.site .nw-facts {
+  margin-top: 0;
+  row-gap: 32px;
+}
+:where(.site) .nw-facts > div {
+  grid-column: span 3;
+}
+:where(.site) .nw {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  margin-top: 104px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+:where(.site) .nw > :first-child {
+  grid-column: 1 / span 4;
+}
+:where(.site) .nw > :last-child {
+  grid-column: 5 / span 8;
+}
+:where(.site) .nw-count {
+  margin-top: 6px;
+  color: var(--grey);
+}
+:where(.site) .nw-days {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 8px;
+}
+:where(.site) .nw-days > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  color: var(--grey);
+}
+:where(.site) .nw-days > div > span {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  height: calc(var(--most) * 24px - 4px);
+}
+:where(.site) .nw-days i {
+  flex: none;
+  height: 20px;
+  border-radius: 5px;
+}
+:where(.site) .nw-days i.none {
+  height: 4px;
+  border-radius: 2px;
+  background: #e9e7e3;
+}
+:where(.site) .nw-days em {
+  font-style: normal;
+}
+:where(.site) .nw-days .today em {
+  color: #161514;
+}
+:where(.site) .nw-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--grey);
+}
+:where(.site) .nw-key i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border-radius: 3px;
+}
+.site .nw-log {
+  display: block;
+  margin-top: 40px;
+  padding: 0;
+}
+:where(.site) .nw-log > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  padding: 14px 0;
+  border-top: 1px solid #e9e7e3;
+}
+:where(.site) .nw-log dt,
+:where(.site) .nw-log p span,
+:where(.site) .nw-list li > span {
+  color: var(--grey);
+}
+:where(.site) .nw-log p {
+  overflow-wrap: anywhere;
+}
+:where(.site) .nw-log p + p {
+  margin-top: 6px;
+}
+:where(.site) .nw-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(.site) .nw-list li {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  column-gap: 14px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 1px solid #e9e7e3;
+}
+:where(.site) .nw-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+:where(.site) .nw-list svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(.site) .nw-list .done svg {
+  stroke: #161514;
+}
+:where(.site) .nw-list .done p {
+  color: var(--grey);
+  text-decoration: line-through;
+}
+
+@media (hover: hover) {
+  .site .wx-row:hover .wx-pic img {
+    transform: scale(1.03);
+  }
+  .site .wx-row:hover .wx-more {
+    text-decoration-color: currentColor;
+  }
+  .site .vw-tools button:hover {
+    color: #161514;
+  }
+}
+@media (max-width: 1000px) {
+  :where(.site) .cw-wall {
+    columns: 2;
+  }
+  :where(.site) .nw-facts > div {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 760px) {
+  :where(.site) .pg-top {
+    padding: 36px 0 48px;
+  }
+  .site .pg-end {
+    margin-top: 104px;
+    padding-bottom: 48px;
+  }
+  .site .hello .pg-more {
+    margin-top: 28px;
+  }
+  :where(.site) .wx-row {
+    display: block;
+    padding: 0 0 48px;
+  }
+  :where(.site) .wx li {
+    border-top: 0;
+  }
+  /* Pictures reach both edges of a phone. */
+  :where(.site) .wx-pic {
+    display: block;
+    margin: 0 -20px;
+    border-radius: 0;
+  }
+  :where(.site) .wx-text {
+    margin-top: 16px;
+  }
+  :where(.site) .wx-facts {
+    margin-top: 10px;
+  }
+  .site .wx-more {
+    padding-top: 12px;
+  }
+  :where(.site) .cw-wall,
+  :where(.site) .cw-masonry-2 .cw-wall {
+    columns: 1;
+  }
+  .site .cw-list .cw-piece {
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+  }
+  :where(.site) .cw + .cw {
+    margin-top: 72px;
+  }
+  .site .vw {
+    padding: 16px 20px max(12px, env(safe-area-inset-bottom));
+  }
+  :where(.site) .vw-foot {
+    display: block;
+  }
+  :where(.site) .vw-tools {
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+  .site .nw-facts > div {
+    grid-template-columns: 104px 1fr;
+  }
+  .site .nw-facts > div + div {
+    margin-top: 10px;
+  }
+  :where(.site) .nw {
+    display: block;
+    margin-top: 64px;
+    padding-top: 28px;
+  }
+  :where(.site) .nw > :last-child {
+    margin-top: 28px;
+  }
+  :where(.site) .nw-days {
+    gap: 5px;
+  }
+  :where(.site) .nw-log > div {
+    grid-template-columns: 72px 1fr;
+  }
+  :where(.site) .nw-list li {
+    grid-template-columns: 20px 1fr;
+  }
+  :where(.site) .nw-list li > span {
+    grid-column: 2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site .wx,
+  .site .cw:first-of-type {
+    animation: settle 460ms cubic-bezier(0.23, 1, 0.32, 1) 420ms backwards;
+  }
+  .site .pg-face svg {
+    animation: pg-peek 620ms cubic-bezier(0.3, 1.35, 0.5, 1) 620ms backwards;
+  }
+  .site .pg-face {
+    overflow: hidden;
+  }
+  .site .pg-face .lid {
+    animation: pg-blink 5200ms linear 2400ms infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site .wx-pic img {
+    transition: none;
+  }
+}
+@keyframes pg-peek {
+  from {
+    transform: translateY(104%);
+  }
+}
+@keyframes pg-blink {
+  0%,
+  96%,
+  100% {
+    transform: none;
+  }
+  98% {
+    transform: scaleY(0.08);
+  }
+}

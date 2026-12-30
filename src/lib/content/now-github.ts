@@ -42,19 +42,20 @@ function cap(s: string): string {
 export async function getGitHubActivity(limit = 14): Promise<ActivityEntry[]> {
   const token = process.env.GITHUB_TOKEN;
   try {
-    const res = await fetch(
-      `https://api.github.com/users/${OWNER}/events/public?per_page=100`,
-      {
+    const ask = (auth?: string) =>
+      fetch(`https://api.github.com/users/${OWNER}/events/public?per_page=100`, {
         headers: {
           Accept: "application/vnd.github+json",
           "X-GitHub-Api-Version": "2022-11-28",
           "User-Agent": "derondsgnr-portfolio",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          ...(auth ? { Authorization: `Bearer ${auth}` } : {}),
         },
         // Cache for 30 minutes so we don't hammer the API on every request.
         next: { revalidate: 1800 },
-      }
-    );
+      });
+    let res = await ask(token);
+    // These events are public, so a token that has run out should not empty the page.
+    if (token && (res.status === 401 || res.status === 403)) res = await ask();
     if (!res.ok) return [];
     const events: unknown = await res.json();
     if (!Array.isArray(events)) return [];
@@ -71,7 +72,7 @@ export async function getGitHubActivity(limit = 14): Promise<ActivityEntry[]> {
 
       switch (ev.type) {
         case "PushEvent": {
-          const commits = Array.isArray(p.commits) ? p.commits.length : p.size ?? 1;
+          const commits = Array.isArray(p.commits) ? p.commits.length : p.size ?? 0;
           const key = `${date}|${repo}`;
           const cur = pushAgg.get(key);
           if (cur) cur.commits += commits;
@@ -79,30 +80,27 @@ export async function getGitHubActivity(limit = 14): Promise<ActivityEntry[]> {
           break;
         }
         case "PullRequestEvent": {
-          const verb =
-            p.action === "closed" && p.pull_request?.merged
-              ? "Merged"
-              : p.action === "closed"
-                ? "Closed"
-                : "Opened";
+          // GitHub no longer sends the title, and says "merged" outright.
+          const shipped = p.action === "merged" || (p.action === "closed" && p.pull_request?.merged);
+          if (!shipped) break;
+          const title = p.pull_request?.title;
           others.push({
             id: `gh-${ev.id}`,
             date,
             type: "code",
-            description: `${verb} PR: ${p.pull_request?.title ?? "a pull request"} (${repo})`,
+            description: `Finished ${title ? `“${title}”` : "a change"} in ${repo}`,
             tool: "GitHub",
           });
           break;
         }
         case "CreateEvent": {
-          const refType = p.ref_type ?? "branch";
+          // A new branch means nothing to a visitor. A new project does.
+          if (p.ref_type !== "repository") break;
           others.push({
             id: `gh-${ev.id}`,
             date,
             type: "code",
-            description: p.ref
-              ? `Created ${refType} ${p.ref} in ${repo}`
-              : `Created ${refType} ${repo}`,
+            description: `Started ${repo}`,
             tool: "GitHub",
           });
           break;
@@ -137,7 +135,8 @@ export async function getGitHubActivity(limit = 14): Promise<ActivityEntry[]> {
         id: `gh-push-${key}`,
         date: v.date,
         type: "code" as ActivityType,
-        description: `Pushed ${v.commits} commit${v.commits === 1 ? "" : "s"} to ${v.repo}`,
+        // The number is missing from newer events.
+        description: v.commits ? `Saved ${v.commits} change${v.commits === 1 ? "" : "s"} to ${v.repo}` : `Worked on ${v.repo}`,
         tool: "GitHub",
       })
     );

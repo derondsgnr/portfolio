@@ -18,7 +18,7 @@
 
 These are the non-negotiable visual and interaction principles. Every change must respect them.
 
-> **Exception: the new home and its project pages (`/`, `/work/[slug]`,
+> **Exception: the new home, its project pages, Work, Craft and Now (`/`, `/work/[slug]`, `/work`, `/craft`, `/now`,
 > `src/components/new-home/`), December 2026.** Deron chose a new
 > direction for the home page: white page, Hanken Grotesk, drawn characters, one blue room. The dark rules below do
 > not apply to it. They still apply to `/admin` and every page not yet moved over. Rules for the new home:
@@ -36,6 +36,9 @@ These are the non-negotiable visual and interaction principles. Every change mus
 > - Project pages: words and pictures live in `content/new-work.json`, edited at `/admin/work`, cut down from `content/case-studies.json`. Editing
 >   one does not change the other. Shape: name, facts, one picture, one statement, chapters named by what was decided,
 >   an honest end, next project. No characters, no big-number tiles, no placeholders.
+> - Work, Craft and Now share `page-shell.tsx` and `pages.css`. `/work` is built from `new-home.json` and `new-work.json`, so it always
+>   matches the project pages (`projects.json` no longer feeds it). `/craft` is `craft.json` plus `explorations.json`, and skips a picture already shown.
+>   `/now` hides anything empty and says when it was last updated (`updated`, stamped on save).
 > - `moves.ts` holds the movement both pages share. `HOME` and `CASE` in `content.ts` are their addresses.
 > - No real person's email, phone number or income in a picture. Cover it or choose another.
 
@@ -178,7 +181,6 @@ Each is a standalone component. Selected via `landing.json` config. They share d
 ```
 POST /api/comments          → Submit comment (rate-limited: 5/hr/IP, in-memory)
 GET  /api/comments/[slug]   → Fetch comments for post
-POST /api/now-pin           → Update Now page status
 GET  /api/health            → Public health summary
 GET  /api/monitor/run       → Protected monitoring sweep endpoint (also accepts POST)
 ```
@@ -245,7 +247,6 @@ CRON_SECRET / MONITORING_CRON_SECRET → Protects monitoring sweep endpoint
 ```
 GITHUB_REPO_OWNER                   → Defaults to "derondsgnr"
 GITHUB_REPO_NAME                    → Defaults to "portfolio"
-NOW_ADMIN_PIN                       → PIN for Now page admin drawer
 NEXT_PUBLIC_BOOKING_URL             → Cal.com booking URL for CTA drawer
 NEXT_PUBLIC_GA_MEASUREMENT_ID       → Google Analytics
 NEXT_PUBLIC_GTM_ID                  → Google Tag Manager
@@ -305,7 +306,7 @@ ADMIN_CONTENT_SECRET               → Optional limited admin password (content 
 │   │   ├── blog/[slug]/        Blog post pages
 │   │   ├── blog/series/[seriesSlug]/  Series landing pages
 │   │   ├── admin/              Admin panel (login + 13 dashboard sections)
-│   │   └── api/                API routes (comments, now-pin)
+│   │   └── api/                API routes (comments)
 │   ├── components/
 │   │   ├── v2/                 Homepage variations + rendering engines
 │   │   │   ├── shared/         ScrambleText, texture layers

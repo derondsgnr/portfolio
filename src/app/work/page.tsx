@@ -1,33 +1,28 @@
 import type { Metadata } from "next";
+import { Hanken_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
-import { getProjects } from "@/lib/content/projects";
-import { getPageCopy } from "@/lib/content/copy";
-import { getLandingContent } from "@/lib/content/landing";
-import { getPageConfig } from "@/lib/content/pages";
-import { isPathHidden } from "@/lib/content/nav";
-import { WorkPage } from "@/components/pages/work-page";
+import { PageShell } from "@/components/new-home/page-shell";
+import { WorkIndex, workEntries } from "@/components/new-home/work-index";
+import { getNav, isPathHidden } from "@/lib/content/nav";
+import { getHome, getStories } from "@/lib/content/new-home";
+import { shareCard } from "@/lib/content/share-card";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/work" },
-};
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [{ name }, ...rest] = workEntries(await getHome(), await getStories());
+  const names = new Intl.ListFormat("en-GB").format([name, ...rest.map((e) => e.name)]);
+  return shareCard({ path: "/work", title: "Work, by Deron", description: `What I have worked on, and my part in it: ${names}.` });
+}
 
 export default async function Page() {
   if (await isPathHidden("/work")) notFound();
-  const [projects, copy, landing, pageConfig] = await Promise.all([
-    getProjects(),
-    getPageCopy("work"),
-    getLandingContent(),
-    getPageConfig("work"),
-  ]);
+  const [home, stories, nav] = await Promise.all([getHome(), getStories(), getNav()]);
   return (
-    <>
-      <h1 className="sr-only">Work — Selected Projects</h1>
-      <WorkPage
-        projects={projects}
-        copy={copy}
-        pageConfig={pageConfig}
-        landing={landing}
-      />
-    </>
+    <div className={hanken.variable}>
+      <PageShell home={home} nav={nav} path="/work" name="Work" line="What I have worked on, and my part in it." head={6}>
+        <WorkIndex entries={workEntries(home, stories)} />
+      </PageShell>
+    </div>
   );
 }
