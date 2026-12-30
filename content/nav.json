@@ -1,7 +1,7 @@
 [
   { "label": "Home", "path": "/" },
   { "label": "Work", "path": "/work" },
-  { "label": "Services", "path": "/#services" },
+  { "label": "Services", "path": "/#services", "hidden": true },
   { "label": "Craft", "path": "/craft" },
   { "label": "Writing", "path": "/blog", "hidden": true },
   { "label": "About", "path": "/about", "hidden": true },

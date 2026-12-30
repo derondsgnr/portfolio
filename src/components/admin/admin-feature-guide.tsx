@@ -195,6 +195,9 @@ export function AdminFeatureGuide() {
     return match ? match[1] : DEFAULT_GUIDE;
   }, [pathname]);
 
+  // These two explain themselves, and their save bar sits where this would.
+  if (/^\/admin\/(home|work)$/.test(pathname ?? "")) return null;
+
   return (
     <div className="fixed bottom-6 right-6 z-40 w-[340px] max-w-[calc(100vw-2rem)] border border-white/[0.10] bg-[#121316]/95 backdrop-blur-sm shadow-2xl">
       <button

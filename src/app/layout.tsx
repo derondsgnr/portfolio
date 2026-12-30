@@ -118,7 +118,7 @@ export default async function RootLayout({
                   "@id": `${siteMeta.url}/#person`,
                   name: "Deron",
                   url: siteMeta.url,
-                  jobTitle: "Product Designer & Builder",
+                  jobTitle: "AI product designer and product manager",
                   description: siteMeta.description,
                 },
                 {
