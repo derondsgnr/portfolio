@@ -5,5 +5,5 @@
   { "label": "Craft", "path": "/craft" },
   { "label": "Writing", "path": "/blog", "hidden": true },
   { "label": "About", "path": "/about", "hidden": true },
-  { "label": "Now", "path": "/now" }
+  { "label": "Now", "path": "/now", "hidden": true }
 ]

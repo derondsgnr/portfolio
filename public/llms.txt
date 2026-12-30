@@ -22,5 +22,4 @@ Blog posts on design craft, building with AI, shipping software, and what it mea
 - /work: Case studies and project work
 - /blog: Writing on design and building
 - /craft: Visual explorations and design artifacts
-- /now: Current status and recent activity
 - /about: Background, approach, and contact
