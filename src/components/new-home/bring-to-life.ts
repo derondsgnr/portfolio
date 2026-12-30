@@ -1,5 +1,6 @@
-import { CHARACTERS, DOG, HEADS, characterSvg, type Box } from "./characters";
+import { CHARACTERS, DOG, HEADS, type Box } from "./characters";
 import { LAKE, lakeAt } from "./content";
+import { pat, takeTurns, wakeFaces, type Faces } from "./faces";
 import { addMotion } from "./motion";
 
 export type Stage = {
@@ -83,64 +84,16 @@ export function sky({ root, one, signal, onLeave }: Pick<Stage, "root" | "one" |
   onLeave(() => clearInterval(t));
 }
 
-type Draw = (el: HTMLElement, who: number, box: Box) => void;
-type Face = { el: HTMLElement; box: Box; pupils: SVGCircleElement[] };
+type Draw = Faces["draw"];
 
-/** Eyes that follow the pointer, blinking, the talking row, and the dog joke. */
+/** Everyone's eyes, the talking row, and the dog joke. */
 function characters(stage: Stage): Draw {
-  const { root, all, one, still, signal, later, onLeave } = stage;
-  const faces = new Map<HTMLElement, Face>();
-  const meet = (el: HTMLElement, box: Box) => faces.set(el, { el, box, pupils: [...el.querySelectorAll<SVGCircleElement>(".pu")] });
-  const draw: Draw = (el, who, box) => {
-    el.innerHTML = characterSvg(who, box);
-    meet(el, box);
-  };
+  const { root, all, one, signal, later, onLeave } = stage;
+  const { faces, meet, draw, lookAt } = wakeFaces(stage);
   const boxOf = (el: HTMLElement) => (el.dataset.vb ?? "").split(" ").map(Number) as unknown as Box;
   all("[data-face]").forEach((el) => meet(el, boxOf(el)));
   meet(one(".who"), HEADS[0][1]);
-
-  let eyesOn: [number, number] | null = null;
-  const gaze = () => {
-    if (!eyesOn) return;
-    const [px, py] = eyesOn;
-    faces.forEach(({ el, box, pupils }) => {
-      const r = el.firstElementChild?.getBoundingClientRect();
-      if (!r?.width) return;
-      const k = Math.min(r.width / box[2], r.height / box[3]);
-      const left = r.left + (r.width - box[2] * k) / 2 - box[0] * k;
-      const top = r.bottom - box[3] * k - box[1] * k;
-      pupils.forEach((p) => {
-        const x = Number(p.dataset.x);
-        const y = Number(p.dataset.y);
-        const dx = px - left - x * k;
-        const dy = py - top - y * k;
-        const far = Math.hypot(dx, dy) || 1;
-        const move = Math.min(1, far / 60) * Number(p.dataset.m);
-        p.setAttribute("cx", String(x + (dx / far) * move));
-        p.setAttribute("cy", String(y + (dy / far) * move));
-      });
-    });
-  };
-  stage.lookAt = (x, y) => ((eyesOn = [x, y]), gaze());
-
-  let waiting = 0;
-  const follow = (e: PointerEvent) => {
-    eyesOn = [e.clientX, e.clientY];
-    waiting ||= frame(() => ((waiting = 0), gaze()));
-  };
-  window.addEventListener("pointermove", follow, { signal, passive: true });
-  window.addEventListener("pointerdown", follow, { signal, passive: true });
-  onLeave(() => cancelAnimationFrame(waiting));
-
-  if (!still) {
-    const t = setInterval(() => {
-      const list = [...faces.keys()];
-      const el = list[Math.floor(Math.random() * list.length)];
-      el.classList.add("shut");
-      setTimeout(() => el.classList.remove("shut"), 130);
-    }, 1100);
-    onLeave(() => clearInterval(t));
-  }
+  stage.lookAt = lookAt;
 
   const talk = one(".talk");
   const cast = all(".cast button");
@@ -168,21 +121,8 @@ function characters(stage: Stage): Draw {
       dogs = false;
     }, 5000);
   };
-  const pet = one(".pet");
   let pats = 0;
-  let calm: ReturnType<typeof setTimeout>;
-  pet.addEventListener(
-    "click",
-    () => {
-      pet.classList.remove("happy");
-      pet.getBoundingClientRect();
-      pet.classList.add("happy");
-      clearTimeout(calm);
-      calm = setTimeout(() => pet.classList.remove("happy"), 900);
-      if (++pats % 5 === 0) everyoneIsADog();
-    },
-    { signal },
-  );
+  pat(one(".pet"), signal, () => void (++pats % 5 === 0 && everyoneIsADog()));
   let typed = "";
   window.addEventListener(
     "keydown",
@@ -198,23 +138,7 @@ function characters(stage: Stage): Draw {
 }
 
 function hero({ one, still, signal, later }: Stage, draw: Draw) {
-  const who = one(".who");
-  let head = 0;
-  who.addEventListener(
-    "click",
-    () => {
-      head = (head + 1) % HEADS.length;
-      const next = () => draw(who, ...HEADS[head]);
-      if (still) return next();
-      who.classList.add("swap");
-      later(() => {
-        next();
-        who.getBoundingClientRect();
-        who.classList.remove("swap");
-      }, 140);
-    },
-    { signal },
-  );
+  takeTurns(one(".who"), 0, { draw }, { signal, still, later });
 
   const mini = one(".mini");
   const drawings = [27, 34, 6, 25, 10, 23, 12];
@@ -441,7 +365,7 @@ function coloring({ all, one, still, signal, later, onLeave }: Stage) {
       const every = tiles.every((t) => t.full);
       if (every === allDone) return;
       allDone = every;
-      hint.textContent = every ? "You colored all twelve. We should be friends." : "Color one in.";
+      hint.textContent = every ? "You colored all twelve." : "Color one in.";
       if (!every) return;
       cast.classList.add("hop");
       later(() => cast.classList.remove("hop"), 1500);

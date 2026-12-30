@@ -28,7 +28,7 @@
       "id": "aiwork",
       "name": "Aiwork",
       "kind": "Product management and design",
-      "line": "I lead product for four AI workers. They do the work, and a person makes the call.",
+      "line": "I lead product for four AI workers. They draft the work, and a person approves it.",
       "href": "https://www.aiwork.app",
       "more": "Visit Aiwork",
       "slides": [
@@ -223,7 +223,7 @@
     ]
   },
   "thinking": {
-    "title": "The thinking behind the work",
+    "title": "Decisions I made, and why",
     "ride": {
       "title": "Drivers cancel when the trip does not pay",
       "text": "I studied four ride apps and found the same problem. JET shows the destination and the pay before a driver accepts. The cost is that some trips get skipped.",
@@ -234,7 +234,7 @@
     },
     "trip": {
       "title": "Three tabs were the same trip",
-      "text": "Request, Trips and Records were one trip at three moments. Now a request becomes a trip, then history.",
+      "text": "Request, Trips and Records were the same trip at different stages. Now a request becomes a trip, then history.",
       "link": {
         "name": "Read about Urban",
         "href": "/work/urban"
@@ -462,7 +462,7 @@
     "read": "I love spending time studying the people leading Linear, Netflix, Apple, Airbnb, Duolingo, Perplexity, Second, Base and X."
   },
   "wall": {
-    "ask": "Worked with me? Hang your words here.",
+    "ask": "Worked with me? Leave a few words here.",
     "words": [
       {
         "quote": "He goes the extra mile to make sure the results surpass your expectations.",

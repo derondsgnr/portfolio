@@ -33,6 +33,31 @@ export const deal = (cards: HTMLElement[], from: Element, delay = 0) => {
   });
 };
 
+/** Type thins and fades as it goes under the bar. Starts when the words reach the bar, never while they are being read. */
+export const thin = (el: HTMLElement, r: DOMRect, edge: number) => {
+  const from = Math.min(edge + 28 + r.height * 0.35, r.top + scrollY - 8);
+  const out = clamp((from - r.top) / (from - edge + r.height));
+  el.style.fontWeight = out ? String(Math.round((480 - 340 * out) / 10) * 10) : "";
+  el.style.color = out ? `rgb(22 21 20 / ${(1 - out * 0.55).toFixed(2)})` : "";
+  return out;
+};
+
+/** A picture lies back down as its end leaves. Returns how far it has gone. */
+export const sink = (el: HTMLElement, bottom: number, tall: number) => {
+  const out = clamp((tall * 0.42 - bottom) / (tall * 0.42 - 70));
+  el.style.transform = out ? `perspective(1600px) rotateX(${(out * 16).toFixed(2)}deg) scale(${(1 - out * 0.07).toFixed(4)})` : "";
+  return out;
+};
+
+/** Pictures leave column by column, each at its own speed. */
+export const drift = (list: HTMLElement[], columns: number[], gone: number) =>
+  list.forEach((el, i) => (el.style.translate = gone ? `0 ${(-[0, 46, 14, 64, 28][columns[i] % 5] * gone * 1.6).toFixed(1)}px` : ""));
+
+export const columnsOf = (list: HTMLElement[]) => {
+  const lefts = [...new Set(list.map((s) => s.offsetLeft))].sort((a, b) => a - b);
+  return list.map((s) => lefts.indexOf(s.offsetLeft));
+};
+
 /** Moves that split a heading or a paragraph into words. `onLeave` puts the plain text back if the page is left early. */
 export function words(onLeave: (run: () => void) => void) {
   /** Splits text into words, hands them over to animate, then puts the plain text back. */

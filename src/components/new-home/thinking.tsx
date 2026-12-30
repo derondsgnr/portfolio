@@ -35,8 +35,8 @@ function RideDemo() {
   };
   const known = shown === 1 || did !== "";
   const says = shown
-    ? { "": "The driver knows what they are saying yes to.", accept: "They said yes, so they are coming.", drop: "They said no before the rider had to wait." }[did]
-    : { "": "Where to, and for how much? You find out after you accept.", accept: "Now you see it. It is far, and it pays little.", drop: "The rider waited for nothing, and starts again." }[did];
+    ? { "": "The driver sees the destination and the pay first.", accept: "The driver knew the pay and said yes.", drop: "The driver said no before the rider had to wait." }[did]
+    : { "": "The driver sees the destination and the pay after accepting.", accept: "Now the driver sees that it is far and pays little.", drop: "The rider waited for nothing, and starts again." }[did];
   return (
     <Flip name="What the driver sees" sides={["Destination hidden", "Destination shown"]} on={shown} onFlip={(side) => (setShown(side), setDid(""))} says={says}>
       <div className="slip" ref={card} tabIndex={-1} role="group" aria-label="Try it: a ride request">

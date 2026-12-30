@@ -28,17 +28,17 @@ export function Go({
   );
 }
 
-/** `home` is where the sections live. It is empty on the home page itself. */
-export function Bar({ me, home = "" }: { me: HomeContent["intro"]; home?: string }) {
-  // Only the home has a night to switch on. Elsewhere this is the time and nothing more.
-  const Clock = home ? "span" : "button";
+/** `home` is where the sections live. It is empty on the home page itself. `night` is for pages with a character to send to sleep. */
+export function Bar({ me, home = "", night = !home }: { me: HomeContent["intro"]; home?: string; night?: boolean }) {
+  // Project pages have no characters, so there it is the time and nothing more.
+  const Clock = night ? "button" : "span";
   return (
     <div className={home ? "bar" : "bar alone"}>
       <Go className="me" href={home || "#top"} aria-label={home ? `${me.name}, home` : undefined}>
         <Image src={me.picture.src} width={32} height={32} alt="" />
         <span>{me.name}</span>
       </Go>
-      <Clock className="now sky-day" {...(!home && { type: "button" as const, "aria-label": "Make it night" })}>
+      <Clock className="now sky-day" {...(night && { type: "button" as const, "aria-label": "Make it night" })}>
         <svg className="sun" viewBox="0 0 18 18" aria-hidden="true">
           <circle cx="9" cy="9" r="5.5" fill="#ffb21a" />
         </svg>

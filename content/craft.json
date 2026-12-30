@@ -19,8 +19,8 @@
         },
         {
           "id": "c-02",
-          "title": "House Listing - Card UI component",
-          "category": "Visual",
+          "title": "House listing card",
+          "category": "UI",
           "description": "",
           "image": "https://res.cloudinary.com/da6wyupbv/image/upload/q_auto/f_auto/v1779487969/house_card_xyljcq.png",
           "width": 1620,
@@ -31,9 +31,9 @@
         },
         {
           "id": "c-03",
-          "title": "Lingua AI - Brand Identity Concept",
+          "title": "Lingua AI brand concept",
           "category": "Branding",
-          "description": "Speculative brand systems for fictional gamified language learning app",
+          "description": "A brand idea for a made-up language learning app",
           "image": "https://res.cloudinary.com/da6wyupbv/image/upload/q_auto/f_auto/v1778180612/Banner_eplrve.png",
           "width": 1400,
           "height": 920,
@@ -43,9 +43,9 @@
         },
         {
           "id": "c-04",
-          "title": "House Review Listings Mobile",
+          "title": "House reviews on a phone",
           "category": "UI",
-          "description": "Search view of a house review platform on mobile",
+          "description": "Searching for a house to read its reviews",
           "image": "https://res.cloudinary.com/da6wyupbv/image/upload/q_auto/f_auto/v1779488962/mobile_mockup_nfl0fe.png",
           "width": 1080,
           "height": 1435,
@@ -55,9 +55,9 @@
         },
         {
           "id": "c-05",
-          "title": "CareerEdge Dashboard",
+          "title": "CareerEdge dashboard",
           "category": "UI",
-          "description": "Snippets of a dashboard from the CareerEdge project",
+          "description": "Parts of the dashboard I designed for CareerEdge",
           "image": "https://res.cloudinary.com/da6wyupbv/image/upload/q_auto/f_auto/v1778180541/Parent_After_3_glhx1x.png",
           "width": 1920,
           "height": 1080,
@@ -67,7 +67,7 @@
         },
         {
           "id": "-06",
-          "title": "Filter  - Card UI component",
+          "title": "Filter card",
           "category": "UI",
           "description": "",
           "image": "https://res.cloudinary.com/da6wyupbv/image/upload/q_auto/f_auto/v1779487986/filter_ktxjfx.png",
@@ -79,7 +79,7 @@
         },
         {
           "id": "c-07",
-          "title": "House Review Listings Web",
+          "title": "House reviews on the web",
           "category": "UI",
           "description": "A platform that lets Nigerians review houses and landlords",
           "image": "https://res.cloudinary.com/da6wyupbv/image/upload/q_auto/f_auto/v1779488402/search_mockup_iwzpi8.png",
@@ -91,7 +91,7 @@
         },
         {
           "id": "Exp-08",
-          "title": "House Review Listings Web & Mobile",
+          "title": "House reviews on web and phone",
           "category": "UI",
           "description": "A platform that lets Nigerians review houses and landlords",
           "image": "https://res.cloudinary.com/da6wyupbv/image/upload/q_auto/f_auto/v1779488786/search_mockup_v2_xcpiui.png",
@@ -103,7 +103,7 @@
         },
         {
           "id": "c-177955194626",
-          "title": "Opay Reimagined",
+          "title": "Opay redesign concept",
           "category": "UI",
           "description": "",
           "image": "https://res.cloudinary.com/da6wyupbv/image/upload/q_auto/f_auto/v1779552119/opay_zwqmbb.png",
@@ -115,8 +115,8 @@
         },
         {
           "id": "c-1779552378440",
-          "title": "Gamified Language Learning Components",
-          "category": "Visual",
+          "title": "Language learning components",
+          "category": "UI",
           "description": "",
           "image": "https://res.cloudinary.com/da6wyupbv/image/upload/q_auto/f_auto/v1779552273/9_mcc1uu.png",
           "status": "published",
@@ -127,8 +127,8 @@
         },
         {
           "id": "",
-          "title": "Car Details - Urban Ride Sharing Mobile",
-          "category": "Visual",
+          "title": "Car details in a ride sharing app",
+          "category": "UI",
           "description": "",
           "image": "https://res.cloudinary.com/da6wyupbv/image/upload/q_auto/f_auto/v1779560423/Dribbble_shot_HD_-_1_mdwyfv.png",
           "status": "published",
@@ -140,7 +140,7 @@
         {
           "id": "c-1779708441358",
           "title": "New piece",
-          "category": "Visual",
+          "category": "UI",
           "description": "",
           "image": "",
           "status": "draft",

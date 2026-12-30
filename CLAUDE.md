@@ -40,6 +40,9 @@ These are the non-negotiable visual and interaction principles. Every change mus
 >   matches the project pages (`projects.json` no longer feeds it). `/craft` is `craft.json` plus `explorations.json`, and skips a picture already shown.
 >   `/now` hides anything empty and says when it was last updated (`updated`, stamped on save).
 > - `src/app/not-found.tsx` is in this look too. It can show at any address, so `.lost` in `pages.css` hides the old dark frame around it. `error.tsx` works the same way, and `work/loading.tsx` is white.
+> - The other pages keep the home's level of response, not only its colors. `faces.ts` wakes the characters, `page-motion.ts` moves Work, Craft, Now
+>   and Page not found, `travel.ts` carries a pressed project picture into its page. A new page uses these before it ships.
+> - Copy says what is there. No slogans, no "not this, but that", no line that sounds clever and says nothing.
 > - `moves.ts` holds the movement both pages share. `HOME` and `CASE` in `content.ts` are their addresses.
 > - No real person's email, phone number or income in a picture. Cover it or choose another.
 

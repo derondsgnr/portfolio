@@ -27,7 +27,7 @@ export function WorkIndex({ entries }: { entries: Entry[] }) {
   return (
     <ol className="wx">
       {entries.map((e, i) => (
-        <li key={e.href} data-in>
+        <li key={e.href}>
           <Go href={e.href} className="wx-row">
             <span className="wx-pic">
               <Image src={e.cover.src} width={e.cover.width} height={e.cover.height} alt="" sizes="(max-width: 760px) 100vw, 400px" priority={i < 2} />

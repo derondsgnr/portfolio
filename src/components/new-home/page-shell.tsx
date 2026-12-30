@@ -1,24 +1,15 @@
 import type { ReactNode } from "react";
 import type { NavItem } from "@/lib/content/nav";
 import { Bar, Go } from "./bar";
-import { HEADS, characterSvg } from "./characters";
+import { DOG, HEADS, characterSvg } from "./characters";
 import { HOME, link, type HomeContent } from "./content";
 import { PageStage } from "./page-stage";
+import { Words } from "./words";
 import "./new-home.css";
 import "./type.css";
 import "./motion.css";
 import "./case.css";
 import "./pages.css";
-
-const Words = ({ text, from }: { text: string; from: number }) =>
-  text.split(" ").map((word, i) => (
-    <span key={i}>
-      {i > 0 && " "}
-      <span className="rise" style={{ animationDelay: `${from + i * 45}ms` }}>
-        {word}
-      </span>
-    </span>
-  ));
 
 /** The frame Work, Craft and Now share: the bar, a name finished in grey, one character, and ways to go on. */
 export function PageShell({ home, nav, path, name, line, head, children }: { home: HomeContent; nav: NavItem[]; path: string; name: string; line: string; head: number; children: ReactNode }) {
@@ -26,7 +17,7 @@ export function PageShell({ home, nav, path, name, line, head, children }: { hom
   const last = words.pop() ?? "";
   return (
     <PageStage>
-      <Bar me={home.intro} home={HOME} />
+      <Bar me={home.intro} home={HOME} night />
       <main className="pg">
         <header className="pg-top">
           <h1>
@@ -35,7 +26,13 @@ export function PageShell({ home, nav, path, name, line, head, children }: { hom
               {words.length > 0 && <Words text={words.join(" ")} from={200} />}{" "}
               <span className="nb">
                 <Words text={last} from={200 + words.length * 45} />
-                <span className="pg-face" dangerouslySetInnerHTML={{ __html: characterSvg(...HEADS[head]) }} />
+                <button
+                  type="button"
+                  className={HEADS[head][0] === DOG ? "pg-face pet" : "pg-face"}
+                  data-head={head}
+                  aria-label={HEADS[head][0] === DOG ? "Pet the dog" : "Meet another one"}
+                  dangerouslySetInnerHTML={{ __html: characterSvg(...HEADS[head]) }}
+                />
               </span>
             </span>
           </h1>

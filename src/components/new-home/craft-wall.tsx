@@ -48,32 +48,62 @@ export function CraftWall({ shelves }: { shelves: Shelf[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const shut = useRef<HTMLButtonElement>(null);
+  const foot = useRef<HTMLDivElement>(null);
+  const shutting = useRef(false);
   const touch = useRef(0);
   const open = at !== null;
   const step = (by: number) => setAt((n) => (n === null ? n : (n + by + all.length) % all.length));
 
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /** Where the picture on the wall is, seen from the large one. */
+  const wallSpot = (i: number) => {
+    const small = buttons.current[i]?.querySelector("img")?.getBoundingClientRect();
+    const big = (stage.current?.firstElementChild ?? stage.current)?.getBoundingClientRect();
+    if (!small?.width || !big?.width) return null;
+    return `translate(${small.left + small.width / 2 - big.left - big.width / 2}px, ${small.top + small.height / 2 - big.top - big.height / 2}px) scale(${Math.max(small.width / big.width, small.height / big.height)})`;
+  };
+
   useEffect(() => {
     const box = dialog.current;
-    if (!open || !box || box.open) return;
+    if (!open || !box) return;
+    if (box.open) {
+      if (!still()) stage.current?.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 200, easing: "ease" });
+      return;
+    }
     box.showModal();
     shut.current?.focus();
     // The picture grows out of the one that was pressed.
-    const small = buttons.current[at]?.querySelector("img")?.getBoundingClientRect();
-    const big = (stage.current?.firstElementChild ?? stage.current)?.getBoundingClientRect();
-    if (!small || !big || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    stage.current?.animate(
-      [
-        {
-          transform: `translate(${small.left + small.width / 2 - big.left - big.width / 2}px, ${small.top + small.height / 2 - big.top - big.height / 2}px) scale(${Math.max(small.width / big.width, small.height / big.height)})`,
-        },
-        { transform: "none" },
-      ],
-      { duration: 420, easing: SETTLE },
-    );
+    const from = wallSpot(at);
+    if (!from || still()) return;
+    box.animate([{ backgroundColor: "rgb(255 255 255 / 0)" }, { backgroundColor: "#fff" }], { duration: 260 });
+    foot.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 120, fill: "backwards" });
+    stage.current?.animate([{ transform: from }, { transform: "none" }], { duration: 420, easing: SETTLE });
   }, [open, at]);
 
+  /** And shrinks back to its place. The Escape key closes at once. */
+  const close = () => {
+    const box = dialog.current;
+    if (at === null || !box || shutting.current) return;
+    const small = buttons.current[at];
+    const r = small?.getBoundingClientRect();
+    if (r && (r.top < 0 || r.bottom > innerHeight)) small?.scrollIntoView({ block: "center" });
+    const to = wallSpot(at);
+    if (!to || still()) return box.close();
+    shutting.current = true;
+    const options = { duration: 280, easing: "cubic-bezier(.32,.72,0,1)", fill: "forwards" as const };
+    const moves = [
+      box.animate([{ backgroundColor: "#fff" }, { backgroundColor: "rgb(255 255 255 / 0)" }], options),
+      foot.current?.animate([{ opacity: 1 }, { opacity: 0 }], { ...options, duration: 120 }),
+      stage.current?.animate([{ transform: "none" }, { transform: to }], options),
+    ];
+    moves[0]?.finished.finally(() => {
+      box.close();
+      moves.forEach((m) => m?.cancel());
+      shutting.current = false;
+    });
+  };
   const closed = () => {
-    if (at !== null) buttons.current[at]?.focus();
+    if (at !== null) buttons.current[at]?.focus({ preventScroll: true });
     setAt(null);
   };
   const swipe = (e: TouchEvent) => {
@@ -91,7 +121,7 @@ export function CraftWall({ shelves }: { shelves: Shelf[] }) {
             {shelf.pieces.map((p) => {
               const i = ++n;
               return (
-                <button key={i} type="button" className="cw-piece" data-in ref={(el) => void (buttons.current[i] = el)} onClick={() => setAt(i)} aria-label={`See ${p.title}`}>
+                <button key={i} type="button" className="cw-piece" data-in style={{ "--i": Math.min(i, 8) } as CSSProperties} ref={(el) => void (buttons.current[i] = el)} onClick={() => setAt(i)} aria-label={`See ${p.title}`}>
                   <span className="cw-pic">
                     {p.image ? (
                       <Image src={p.image} {...size(p)} alt="" sizes="(max-width: 760px) 100vw, 400px" priority={i < 2} />
@@ -124,10 +154,10 @@ export function CraftWall({ shelves }: { shelves: Shelf[] }) {
         {at !== null && (
           <>
             {/* A press on the space around the picture closes it. */}
-            <div className="vw-stage" ref={stage} onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}>
+            <div className="vw-stage" ref={stage} onClick={(e) => e.target === e.currentTarget && close()}>
               <Big piece={all[at]} small={buttons.current[at]?.querySelector("img")} />
             </div>
-            <div className="vw-foot">
+            <div className="vw-foot" ref={foot}>
               <p aria-live="polite">
                 <b>{all[at].title}</b> <span>{[all[at].kind, all[at].note].filter(Boolean).join(". ")}</span>
               </p>
@@ -138,7 +168,7 @@ export function CraftWall({ shelves }: { shelves: Shelf[] }) {
                 <button type="button" onClick={() => step(1)}>
                   Next
                 </button>
-                <button type="button" ref={shut} onClick={() => dialog.current?.close()}>
+                <button type="button" ref={shut} onClick={close}>
                   Close
                 </button>
               </div>
