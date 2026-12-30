@@ -1,5 +1,5 @@
 import { SPRING, type Stage } from "./bring-to-life";
-import { SETTLE, clamp, deal, go, stand, up, words } from "./moves";
+import { SETTLE, clamp, columnsOf, deal, drift, go, sink, stand, thin, up, words } from "./moves";
 
 type Scene = { hide: HTMLElement[]; play: () => void };
 /**
@@ -343,8 +343,7 @@ function leaving(
   // Which column each picture sits in, so columns can leave at their own speed.
   let columns: number[] = [];
   const measure = () => {
-    const lefts = [...new Set(shots.map((s) => s.offsetLeft))].sort((a, b) => a - b);
-    columns = shots.map((s) => lefts.indexOf(s.offsetLeft));
+    columns = columnsOf(shots);
   };
   measure();
 
@@ -375,22 +374,15 @@ function leaving(
     photo.style.transform = dock < 1 ? `scale(${(small + (48 - small) * dock) / 48})` : "";
     bar.classList.toggle("alone", photoTop > d.top);
 
-    type.forEach((t, i) => {
-      // Starts as the heading reaches the bar, never while it is being read.
-      const from = Math.min(edge + 28 + typeAt[i].height * 0.35, typeAt[i].top + scrollY - 8);
-      const out = clamp((from - typeAt[i].top) / (from - edge + typeAt[i].height));
-      t.style.fontWeight = out ? String(Math.round((480 - 340 * out) / 10) * 10) : "";
-      t.style.color = out ? `rgb(22 21 20 / ${(1 - out * 0.55).toFixed(2)})` : "";
-    });
+    type.forEach((t, i) => thin(t, typeAt[i], edge));
     pictures.forEach((p, i) => {
-      const out = clamp((tall * 0.42 - picsAt[i]) / (tall * 0.42 - 70));
-      p.style.transform = out ? `perspective(1600px) rotateX(${(out * 16).toFixed(2)}deg) scale(${(1 - out * 0.07).toFixed(4)})` : "";
+      const out = sink(p, picsAt[i], tall);
       if (out || p.style.filter) p.style.filter = out ? `opacity(${(1 - out * 0.6).toFixed(2)})` : "";
     });
     heads.forEach((h, i) => h.classList.toggle("duck", headsAt[i] < bar.offsetHeight + 46));
 
     const gone = clamp(-(g.top - 60) / Math.max(1, g.height));
-    shots.forEach((s, i) => (s.style.translate = gone ? `0 ${(-[0, 46, 14, 64, 28][columns[i] % 5] * gone * 1.6).toFixed(1)}px` : ""));
+    drift(shots, columns, gone);
 
     const half = tall * 0.45;
     const shut = 1 - Math.max(0, Math.min(1, (innerHeight - w.top) / half, w.bottom / half));

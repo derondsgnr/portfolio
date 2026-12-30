@@ -1,5 +1,6 @@
 import { sky } from "./bring-to-life";
-import { SETTLE, clamp, go, stand, up, words } from "./moves";
+import { SETTLE, clamp, go, sink, stand, thin, up, words } from "./moves";
+import { arrive, setOff } from "./travel";
 
 /**
  * Quieter than the home, because people read here. Headings ink in, pictures stand up and phones follow each other.
@@ -18,6 +19,10 @@ export function bringCaseToLife(root: HTMLElement) {
     undo.forEach((run) => run());
   };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return end;
+
+  const landed = arrive(one(".cs-cover"));
+  if (landed) onLeave(landed);
+  setOff(root, ".cs-nextpic", signal);
 
   const { ink } = words(onLeave);
   const scenes = new Map<Element, () => void>();
@@ -64,14 +69,18 @@ export function bringCaseToLife(root: HTMLElement) {
   const cover = one(".cs-cover");
   const next = one(".cs-nextpic");
   cover.style.transformOrigin = "50% 100%";
+  const bar = one(".bar");
+  const title = one("h1");
+  const line = one("h1 .cs-line");
   let waiting = 0;
   const write = () => {
     waiting = 0;
     const tall = Math.min(innerHeight, 900);
     const c = cover.getBoundingClientRect().bottom;
     const n = next.getBoundingClientRect().top;
-    const out = clamp((tall * 0.42 - c) / (tall * 0.42 - 70));
-    cover.style.transform = out ? `perspective(1600px) rotateX(${(out * 16).toFixed(2)}deg) scale(${(1 - out * 0.07).toFixed(4)})` : "";
+    const gone = thin(title, title.getBoundingClientRect(), bar.offsetHeight);
+    line.style.opacity = gone ? (1 - gone * 0.55).toFixed(2) : "";
+    sink(cover, c, tall);
     const far = clamp((n - innerHeight * 0.45) / (innerHeight * 0.55));
     const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
     next.style.setProperty("--in", (atEnd ? 0 : far).toFixed(3));

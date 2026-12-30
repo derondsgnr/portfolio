@@ -16,7 +16,7 @@ const shelves = async () => craftShelves(await getCraftDocument(), await getExpl
 
 export async function generateMetadata(): Promise<Metadata> {
   const picture = (await shelves())[0]?.pieces[0]?.image;
-  return shareCard({ path: "/craft", title: "Craft, by Deron", description: "The work between the work. Explorations, brand ideas and interface pieces.", picture });
+  return shareCard({ path: "/craft", title: "Craft, by Deron", description: "Interfaces, components and brand ideas I have designed.", picture });
 }
 
 export default async function Page() {
@@ -24,7 +24,7 @@ export default async function Page() {
   const [home, nav, walls] = await Promise.all([getHome(), getNav(), shelves()]);
   return (
     <div className={hanken.variable}>
-      <PageShell home={home} nav={nav} path="/craft" name="Craft" line="The work between the work." head={0}>
+      <PageShell home={home} nav={nav} path="/craft" name="Craft" line="Interfaces, components and brand ideas." head={0}>
         <CraftWall shelves={walls} />
       </PageShell>
     </div>

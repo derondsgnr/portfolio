@@ -212,7 +212,7 @@
   }
   :where(.site) .cs-facts {
     display: block;
-    margin-top: 32px;
+    margin-top: 24px;
   }
   :where(.site) .cs-facts > div {
     display: grid;
@@ -223,13 +223,13 @@
     margin-top: 10px;
   }
   :where(.site) .cs-statement {
-    margin-top: 64px;
+    margin-top: 48px;
   }
   :where(.site) :is(.cs-chapter, .cs-end, .cs-next) {
-    margin-top: 104px;
+    margin-top: 80px;
   }
   :where(.site) .cs-chapter > * + * {
-    margin-top: 32px;
+    margin-top: 24px;
   }
   /* Pictures reach both edges of a phone. */
   .site :is(.cs-cover, .cs-plate) {

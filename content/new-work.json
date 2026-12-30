@@ -2,7 +2,7 @@
   {
     "slug": "careeredge",
     "name": "CareerEdge",
-    "line": "Eight kinds of people, one way through.",
+    "line": "A career platform for eight kinds of users.",
     "facts": [
       {
         "label": "Role",
@@ -24,10 +24,10 @@
       "height": 1500,
       "alt": "CareerEdge, smart tools and guidance for every step forward"
     },
-    "statement": "The product was built. The experience was not. It had eight kinds of users, more than 33 features and one firm rule. Nothing could be removed.",
+    "statement": "The product already worked, but nobody had designed how people would use it. It had eight kinds of users and more than 33 features, and I could not remove any of them.",
     "chapters": [
       {
-        "title": "Everything was visible, so nothing stood out",
+        "title": "The menu showed everything at once",
         "blocks": [
           {
             "kind": "plate",
@@ -105,7 +105,7 @@
         ]
       },
       {
-        "title": "Sophia was a chat button. I made her the guide",
+        "title": "Turning Sophia from a chat button into a guide",
         "blocks": [
           {
             "kind": "pair",
@@ -135,7 +135,7 @@
                     "alt": "Sophia giving three priorities for today and saying why"
                   }
                 ],
-                "note": "She says why, not only what"
+                "note": "She gives a reason for what she suggests"
               }
             ]
           },
@@ -159,7 +159,7 @@
         ]
       },
       {
-        "title": "I did not draw a single screen in Figma",
+        "title": "I designed the screens in code",
         "blocks": [
           {
             "kind": "pair",
@@ -210,7 +210,7 @@
         ]
       },
       {
-        "title": "Every color had to earn its place",
+        "title": "What each color means",
         "blocks": [
           {
             "kind": "plate",
@@ -257,7 +257,7 @@
       }
     ],
     "end": {
-      "title": "What stayed with me",
+      "title": "What I learned",
       "text": [
         "This was the most complex work I had done. Every small choice about Sophia had to hold up across eight kinds of users and more than 33 features.",
         "Building it taught me how the back end shapes what a screen can be. I talk to engineers differently now."
@@ -267,7 +267,7 @@
   {
     "slug": "dara",
     "name": "Dara",
-    "line": "Your bank alerts, turned into your tax.",
+    "line": "An app that works out your tax from your bank alerts.",
     "facts": [
       {
         "label": "Role",
@@ -292,7 +292,7 @@
     "statement": "Personal income tax in Nigeria is hard to understand, and the fines are heavy. Many people who work for themselves are meeting it for the first time, with almost no plain guide.",
     "chapters": [
       {
-        "title": "Start with what people already have",
+        "title": "Using the bank alerts people already get",
         "blocks": [
           {
             "kind": "plate",
@@ -318,7 +318,7 @@
               {
                 "label": "Who it is for",
                 "text": [
-                  "People who work for themselves and earn in naira and dollars. It has to work for one person’s inbox before it works for millions."
+                  "People who work for themselves and earn in naira and dollars. It has to work for one person’s inbox first."
                 ]
               }
             ]
@@ -326,7 +326,7 @@
         ]
       },
       {
-        "title": "The AI goes first. You have the last word",
+        "title": "The AI sorts, and you confirm",
         "blocks": [
           {
             "kind": "plate",
@@ -359,7 +359,7 @@
               {
                 "label": "3. Confirm",
                 "text": [
-                  "You put it in the right place. The model does not get a free pass."
+                  "You check the suggestion and put it in the right place."
                 ]
               },
               {
@@ -426,16 +426,16 @@
       }
     ],
     "end": {
-      "title": "What stayed with me",
+      "title": "What I learned",
       "text": [
-        "Dara is where I stopped treating AI as a shortcut and started treating it as one part of the loop, next to the email reader, the tax tables and the screen."
+        "I learned to treat AI as one part of the product, next to the email reader, the tax tables and the screen."
       ]
     }
   },
   {
     "slug": "jet-ride-hailing-from-messy-brief-to-5-user-ecosystem",
     "name": "JET",
-    "line": "A ride that actually shows up.",
+    "line": "Ride hailing for Nigeria.",
     "facts": [
       {
         "label": "Role",
@@ -459,7 +459,7 @@
     "statement": "The brief was to compete with Bolt using trip codes and electric cars. There was no business model and no research. So the first job was to find out if this was worth building.",
     "chapters": [
       {
-        "title": "Two features are not a reason to switch",
+        "title": "Trip codes and electric cars were not enough",
         "blocks": [
           {
             "kind": "plate",
@@ -490,9 +490,9 @@
                 ]
               },
               {
-                "label": "The opening",
+                "label": "What I chose",
                 "text": [
-                  "It was trust. The trip code became one part of that, and the electric car became a cheaper ride in a better car."
+                  "I built it around trust. The trip code became one part of that, and the electric car became a cheaper ride in a better car."
                 ]
               }
             ]
@@ -526,7 +526,7 @@
               {
                 "label": "The decision",
                 "text": [
-                  "On JET a driver sees the destination and what they will earn before they accept. If they accept, they are coming."
+                  "On JET a driver sees the destination and what they will earn before they accept. So a driver who accepts already knows the trip is worth it."
                 ]
               },
               {
@@ -540,7 +540,7 @@
         ]
       },
       {
-        "title": "The brief said hotels. It did not say why",
+        "title": "Why a hotel would book rides for its guests",
         "blocks": [
           {
             "kind": "plate",
@@ -587,7 +587,7 @@
                     "alt": "A hotel ride, with the code the guest shows at the end"
                   }
                 ],
-                "note": "The guest holds the code"
+                "note": "The guest gets the trip code"
               },
               {
                 "fit": "screen",
@@ -600,7 +600,7 @@
                     "alt": "Hotel billing, with credit used and past invoices"
                   }
                 ],
-                "note": "The hotel holds the bill"
+                "note": "The hotel gets the bill"
               }
             ]
           },
@@ -610,7 +610,7 @@
               {
                 "label": "When it goes wrong",
                 "text": [
-                  "Now three people are in one trip. One paid, one rode and one drove. The trip cannot be charged until the guest confirms they arrived. If they disagree, an admin decides with the route and the code in front of them."
+                  "Now three people are in one trip. The hotel pays, the guest rides and the driver drives. The trip cannot be charged until the guest confirms they arrived. If they disagree, an admin decides with the route and the code in front of them."
                 ]
               }
             ]
@@ -618,7 +618,7 @@
         ]
       },
       {
-        "title": "Make the electric car the easy choice",
+        "title": "Getting people to choose electric",
         "blocks": [
           {
             "kind": "plate",
@@ -647,10 +647,10 @@
       }
     ],
     "end": {
-      "title": "Where I stopped, on purpose",
+      "title": "What I left open",
       "text": [
         "I did not decide how a hotel gets the cost back from its guest. It can go into the room price or be an extra at checkout. The right answer needs real pricing data, and nobody had any.",
-        "I left it as a clear open question. A guess would have looked like a decision."
+        "I left it as an open question, because I would only have been guessing."
       ]
     }
   },
@@ -679,10 +679,10 @@
       "height": 1350,
       "alt": "The Bantu dashboard for a wedding, on a tablet"
     },
-    "statement": "People who run events already think in tables, seats, vendors and tickets. The work was not to teach them something new. It was to put what they know in one place.",
+    "statement": "People who run events already think in tables, seats, vendors and tickets. My job was to put all of that in one place, in a way they already understand.",
     "chapters": [
       {
-        "title": "I did not start with screens",
+        "title": "I tested the brief first",
         "blocks": [
           {
             "kind": "plate",
@@ -716,7 +716,7 @@
         ]
       },
       {
-        "title": "A table is not ten seats",
+        "title": "Selling tables and selling seats",
         "blocks": [
           {
             "kind": "plate",
@@ -748,14 +748,14 @@
       "title": "What it took",
       "text": [
         "One month became nine weeks. The first brief was incomplete, and the product had more layers than it seemed at the start.",
-        "I would rather take longer on a structure that lasts than hand over a beautiful misunderstanding."
+        "I took the extra time to get the structure right."
       ]
     }
   },
   {
     "slug": "bridgepay",
     "name": "Bridgepay",
-    "line": "Paying a stranger, without the fear.",
+    "line": "Safer payments between people who do not know each other.",
     "facts": [
       {
         "label": "Role",
@@ -848,7 +848,7 @@
   {
     "slug": "urban",
     "name": "Urban",
-    "line": "Travel between states, made clear.",
+    "line": "Booking trips between states.",
     "facts": [
       {
         "label": "Role",
@@ -873,7 +873,7 @@
     "statement": "I was hired to manage the project. I kept running into the interface, and it was rough. So I texted the founder and offered to fix it. That became a full redesign of both apps.",
     "chapters": [
       {
-        "title": "Fix the confusion, not the whole system",
+        "title": "Fixing the most confusing parts first",
         "blocks": [
           {
             "kind": "text",
@@ -955,7 +955,7 @@
               {
                 "label": "How it really works",
                 "text": [
-                  "I first imagined drivers racing to accept a ride. But these drivers work shifts for an agency and apply for the trips they want. The wrong model would have fought the business."
+                  "I first imagined drivers racing to accept a ride. But these drivers work shifts for an agency and apply for the trips they want. My first idea would not have fit how the business works."
                 ]
               },
               {
@@ -1016,7 +1016,7 @@
         ]
       },
       {
-        "title": "Designed for these roads",
+        "title": "Designing for Nigerian roads",
         "blocks": [
           {
             "kind": "pair",
@@ -1068,7 +1068,7 @@
               {
                 "label": "At a checkpoint",
                 "text": [
-                  "Officials sometimes keep a driver’s papers to get money. Having them in the app changes who has the upper hand."
+                  "Officials sometimes keep a driver’s papers to get money. With the papers in the app, the driver still has a copy."
                 ]
               },
               {
@@ -1126,7 +1126,7 @@
               {
                 "label": "Left open",
                 "text": [
-                  "Two people can still try to book the same seat. I flagged that for the engineers and did not pretend a screen could solve it."
+                  "Two people can still try to book the same seat. I flagged that for the engineers, because a screen alone cannot solve it."
                 ]
               }
             ]
@@ -1137,14 +1137,14 @@
     "end": {
       "title": "What happened",
       "text": [
-        "Urban went live in 2026 without a costly rebuild. The team found it simpler than what they had, which was the point."
+        "Urban went live in 2026 without a costly rebuild. The team found it simpler than what they had."
       ]
     }
   },
   {
     "slug": "customer-support-platform",
     "name": "PowerCS",
-    "line": "A big vision, cut down to a first version.",
+    "line": "Connecting businesses with customer service people.",
     "facts": [
       {
         "label": "Role",
@@ -1201,7 +1201,7 @@
               {
                 "label": "The dashboard",
                 "text": [
-                  "It took shape around how the founder wanted the company to feel."
+                  "I designed it around how the founder wanted the company to feel."
                 ]
               }
             ]
